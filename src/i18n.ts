@@ -13,6 +13,7 @@ export interface TranslationSchema {
     chat: string;
     projects: string;
     history: string;
+    support: string;
     admin: string;
     settings: string;
     pricing: string;
@@ -121,6 +122,45 @@ export interface TranslationSchema {
       blog: string;
     };
   };
+  graphics: {
+    title: string;
+    subtitle: string;
+    badge: string;
+    textGenBtn: string;
+    paramsTitle: string;
+    engineBadge: string;
+    promptLabel: string;
+    promptRequired: string;
+    promptHint: string;
+    promptPlaceholder: string;
+    formatLabel: string;
+    styleLabel: string;
+    overlayTitle: string;
+    autoLayout: string;
+    headlineLabel: string;
+    headlinePlaceholder: string;
+    subheadLabel: string;
+    subheadPlaceholder: string;
+    brandLabel: string;
+    brandPlaceholder: string;
+    positionLabel: string;
+    themeLabel: string;
+    autoEnhanceTitle: string;
+    autoEnhanceSub: string;
+    generateBtn: string;
+    rendering: string;
+    previewTitle: string;
+    copyLink: string;
+    downloadPng: string;
+    generatingTitle: string;
+    generatingSub: string;
+    noGraphicTitle: string;
+    noGraphicSub: string;
+    enhancedPromptLabel: string;
+    historyTitle: string;
+    positions: { bottom: string; center: string; top: string };
+    themes: { dark_glass: string; light_glass: string; neon: string; clean: string };
+  };
   rewrite: {
     title: string;
     subtitle: string;
@@ -217,6 +257,68 @@ export interface TranslationSchema {
     copy: string;
     delete: string;
   };
+  support: {
+    title: string;
+    subtitle: string;
+    newTicket: string;
+    yourTickets: string;
+    noTickets: string;
+    noTicketsSub: string;
+    ticketCategory: string;
+    ticketSubject: string;
+    ticketPriority: string;
+    ticketMessage: string;
+    sendTicket: string;
+    replyPlaceholder: string;
+    sendReply: string;
+    selectTicketTitle: string;
+    selectTicketSub: string;
+    modalTitle: string;
+    subjectPlaceholder: string;
+    messagePlaceholder: string;
+    startedOn: string;
+    noMessages: string;
+    categories: { technical: string; billing: string; generation_quality: string; feature_request: string; account: string };
+    priorities: { low: string; normal: string; high: string; urgent: string };
+    statuses: { open: string; in_progress: string; waiting_user: string; resolved: string; closed: string };
+  };
+  admin: {
+    title: string;
+    subtitle: string;
+    tabs: {
+      overview: string;
+      telemetry: string;
+      feed: string;
+      users: string;
+      flags: string;
+      promotions: string;
+      ads: string;
+      broadcasts: string;
+      support: string;
+    };
+    usersTitle: string;
+    usersSubtitle: string;
+    filterPlan: string;
+    allPlans: string;
+    freePlan: string;
+    proMonthly: string;
+    proYearly: string;
+    filterRole: string;
+    allRoles: string;
+    userRole: string;
+    adminRole: string;
+    searchUsers: string;
+    tableUser: string;
+    tableEmail: string;
+    tableRole: string;
+    tableUsage: string;
+    tableCurrentPlan: string;
+    tableChangePlan: string;
+    tableActions: string;
+    deleteUserConfirm: string;
+    noUsersFound: string;
+    filteredCount: string;
+  };
   settings: {
     title: string;
     subtitle: string;
@@ -273,6 +375,70 @@ export interface TranslationSchema {
     noResults: string;
     items: string;
   };
+  auth: {
+    loginTitle: string;
+    registerTitle: string;
+    subtitleLogin: string;
+    subtitleRegister: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    refCodeLabel: string;
+    refCodePlaceholder: string;
+    loginBtn: string;
+    registerBtn: string;
+    orSocial: string;
+    socialLoginMsg: string;
+    noAccount: string;
+    hasAccount: string;
+    switchToRegister: string;
+    switchToLogin: string;
+  };
+  onboarding: {
+    stepOf: string;
+    welcomeTitle: string;
+    welcomeDesc: string;
+    getStarted: string;
+    goalTitle: string;
+    goalSub: string;
+    platformTitle: string;
+    platformSub: string;
+    langTitle: string;
+    langSub: string;
+    brandTitle: string;
+    brandSub: string;
+    brandNameLabel: string;
+    brandNamePlaceholder: string;
+    websiteLabel: string;
+    websitePlaceholder: string;
+    descLabel: string;
+    descPlaceholder: string;
+    back: string;
+    continue: string;
+    skip: string;
+    finish: string;
+  };
+  paywall: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    monthly: string;
+    yearly: string;
+    yearlySave: string;
+    starterTitle: string;
+    starterPrice: string;
+    starterDesc: string;
+    currentBadge: string;
+    recommendedBadge: string;
+    activeBadge: string;
+    proTitle: string;
+    proDesc: string;
+    activateBtn: string;
+    processing: string;
+    restore: string;
+    encryption: string;
+  };
   common: {
     save: string;
     cancel: string;
@@ -307,6 +473,7 @@ export const translations: Record<Language, TranslationSchema> = {
       chat: 'AI Marketing Chat',
       projects: 'Projects',
       history: 'History & Favorites',
+      support: 'Support Chat',
       admin: 'Admin & Telemetry',
       settings: 'Settings',
       pricing: 'Pricing',
@@ -427,6 +594,54 @@ export const translations: Record<Language, TranslationSchema> = {
         blog: 'Blog & SEO',
       },
     },
+    graphics: {
+      title: 'AI Graphics & Banner Studio',
+      subtitle: 'Generate high-resolution social graphics, Stories cover art, and ad banners with styled text overlays!',
+      badge: 'AI GRAPHICS STUDIO // POSTS & STORIES',
+      textGenBtn: 'Text Content Generator',
+      paramsTitle: 'Graphic Parameters',
+      engineBadge: 'PRO ENGINE: FLUX AI',
+      promptLabel: 'Graphic Concept / Description',
+      promptRequired: '*',
+      promptHint: 'e.g. nitro cold brew, luxury watch, tech office background',
+      promptPlaceholder: 'e.g. Modern glass of cold brew coffee with floating ice cubes on a dark marble countertop in golden studio lighting...',
+      formatLabel: 'Aspect Ratio & Format',
+      styleLabel: 'Artistic Style',
+      overlayTitle: 'Text Overlay (Optional)',
+      autoLayout: 'Auto Layout',
+      headlineLabel: 'Main Headline',
+      headlinePlaceholder: 'e.g. KICKSTART YOUR SUMMER ⚡️',
+      subheadLabel: 'Subhead Text',
+      subheadPlaceholder: 'e.g. 20% off for early birds',
+      brandLabel: 'Brand Name / Tag',
+      brandPlaceholder: 'e.g. @ApexBrand',
+      positionLabel: 'Text Position',
+      themeLabel: 'Banner Theme',
+      autoEnhanceTitle: 'Gemini AI Prompt Auto-Enhance',
+      autoEnhanceSub: 'Transforms simple prompts into cinematic 8K studio prompts',
+      generateBtn: 'Generate AI Graphic',
+      rendering: 'Rendering FLUX AI Graphic...',
+      previewTitle: 'Canvas & Overlay Preview',
+      copyLink: 'Copy Link',
+      downloadPng: 'Download PNG',
+      generatingTitle: 'GENERATING CINEMATIC IMAGE',
+      generatingSub: 'FLUX AI model is rendering lighting, textures, and details in high resolution...',
+      noGraphicTitle: 'NO GRAPHIC SELECTED',
+      noGraphicSub: 'Enter a prompt on the left and click "Generate AI Graphic" to craft your visual artwork!',
+      enhancedPromptLabel: 'Expanded AI Studio Prompt:',
+      historyTitle: 'Your Generated Graphics',
+      positions: {
+        bottom: 'Bottom of Image',
+        center: 'Center Poster',
+        top: 'Top of Image',
+      },
+      themes: {
+        dark_glass: 'Dark Glassmorphism',
+        light_glass: 'Light Glassmorphism',
+        neon: 'Neon Accent (#00FF41)',
+        clean: 'Clean Minimalist',
+      },
+    },
     rewrite: {
       title: 'AI Content Rewrite & Polish',
       subtitle: 'Refine existing copy, sharpen viral hooks, or adapt tone across channels.',
@@ -523,6 +738,85 @@ export const translations: Record<Language, TranslationSchema> = {
       copy: 'Copy',
       delete: 'Delete',
     },
+    support: {
+      title: 'Support Center & Helpdesk Chat',
+      subtitle: 'Have a technical question, suggestion, or bug? Talk directly with our team & AI agent.',
+      newTicket: 'New Support Ticket',
+      yourTickets: 'Your Tickets',
+      noTickets: 'No active tickets',
+      noTicketsSub: 'Click "New Support Ticket" above to get assistance.',
+      ticketCategory: 'Category',
+      ticketSubject: 'Subject',
+      ticketPriority: 'Priority',
+      ticketMessage: 'Message',
+      sendTicket: 'Create Ticket',
+      replyPlaceholder: 'Type a reply to support...',
+      sendReply: 'Send',
+      selectTicketTitle: 'Select a ticket from the left panel',
+      selectTicketSub: 'Or click "New Support Ticket" to contact customer care.',
+      modalTitle: 'Create New Support Ticket',
+      subjectPlaceholder: 'e.g. Question regarding Pro plan generation quota',
+      messagePlaceholder: 'Describe your issue or question in detail...',
+      startedOn: 'Started on:',
+      noMessages: 'No messages yet',
+      categories: {
+        technical: 'Technical Support',
+        billing: 'Billing & Invoices',
+        generation_quality: 'AI Content Quality',
+        feature_request: 'Feature Suggestion',
+        account: 'Account & Access',
+      },
+      priorities: {
+        low: 'Low',
+        normal: 'Normal',
+        high: 'High',
+        urgent: 'Urgent (15m SLA)',
+      },
+      statuses: {
+        open: 'Open',
+        in_progress: 'In Progress',
+        waiting_user: 'Agent Reply',
+        resolved: 'Resolved',
+        closed: 'Closed',
+      },
+    },
+    admin: {
+      title: 'Admin Control Center & Telemetry',
+      subtitle: 'Monitor user activity, system health, subscriptions, feature flags, and broadcasts.',
+      tabs: {
+        overview: 'Overview',
+        telemetry: 'Telemetry',
+        feed: 'Live Activity',
+        users: 'User Directory',
+        flags: 'Feature Flags',
+        promotions: 'Promotions & Airdrops',
+        ads: 'AdSense & Ads',
+        broadcasts: 'Global Announcements',
+        support: 'Support Hub',
+      },
+      usersTitle: 'User Directory & Subscriptions',
+      usersSubtitle: 'Manage account roles, plans, AI quota limits, and user status.',
+      filterPlan: 'Subscription Plan',
+      allPlans: 'All Plans',
+      freePlan: 'Free Plan',
+      proMonthly: 'Pro Monthly',
+      proYearly: 'Pro Yearly',
+      filterRole: 'Role',
+      allRoles: 'All Roles',
+      userRole: 'User',
+      adminRole: 'Admin',
+      searchUsers: 'Search by name or email...',
+      tableUser: 'User',
+      tableEmail: 'Email',
+      tableRole: 'Role',
+      tableUsage: 'AI Quota Usage',
+      tableCurrentPlan: 'Current Plan',
+      tableChangePlan: 'Change Plan',
+      tableActions: 'Actions',
+      deleteUserConfirm: 'Are you sure you want to delete this user account?',
+      noUsersFound: 'No accounts matching your search filters.',
+      filteredCount: 'Showing {count} of {total} accounts',
+    },
     settings: {
       title: 'Account Settings & Preferences',
       subtitle: 'Manage your profile, localization, theme preferences, and data privacy.',
@@ -579,6 +873,70 @@ export const translations: Record<Language, TranslationSchema> = {
       noResults: 'No matching results found for',
       items: 'items',
     },
+    auth: {
+      loginTitle: 'Welcome Back to AI Content Studio',
+      registerTitle: 'Create Your Account',
+      subtitleLogin: 'Enter your credentials to access your marketing workspace.',
+      subtitleRegister: 'Get started with 15 free AI generations every month.',
+      emailLabel: 'Email Address',
+      emailPlaceholder: 'you@example.com',
+      nameLabel: 'Full Name',
+      namePlaceholder: 'John Doe',
+      refCodeLabel: 'Referral / Promo Code (Optional)',
+      refCodePlaceholder: 'e.g. PROMO50',
+      loginBtn: 'Log In to Workspace',
+      registerBtn: 'Create Account & Start Free',
+      orSocial: 'OR CONTINUE WITH',
+      socialLoginMsg: 'One-click instant authentication',
+      noAccount: "Don't have an account?",
+      hasAccount: 'Already have an account?',
+      switchToRegister: 'Sign up free',
+      switchToLogin: 'Log in',
+    },
+    onboarding: {
+      stepOf: 'Step {step} of 5',
+      welcomeTitle: 'Create better content in seconds.',
+      welcomeDesc: 'Transform your marketing from "I don\'t know what to post today" into ready-to-publish posts, viral hooks, CTAs, hashtags, and 30-day editorial plans.',
+      getStarted: 'Get Started',
+      goalTitle: 'What do you create content for?',
+      goalSub: 'This helps Gemini tailor templates to your exact niche.',
+      platformTitle: 'Which platforms do you publish on?',
+      platformSub: 'Select all that apply (multi-select).',
+      langTitle: 'Select your preferred language',
+      langSub: 'You can always generate in other languages on any screen.',
+      brandTitle: 'Create your first Brand Voice',
+      brandSub: 'Teach AI your brand identity or skip this step to jump directly to the dashboard.',
+      brandNameLabel: 'Brand or Project Name',
+      brandNamePlaceholder: 'e.g. Apex Studio / My Clothing Line',
+      websiteLabel: 'Website URL',
+      websitePlaceholder: 'https://yourbrand.com',
+      descLabel: 'Short Description',
+      descPlaceholder: 'What products or services do you offer, and who is your target audience?',
+      back: 'Back',
+      continue: 'Continue',
+      skip: 'Skip for now',
+      finish: 'Complete & Start Creating',
+    },
+    paywall: {
+      badge: 'STUDIO.RARE // PRO MEMBERSHIP',
+      title: 'UNLIMITED OMNICHANNEL SUITE',
+      subtitle: 'Upgrade your generation quota, brand voice memory banks, and 30-day editorial planning matrix.',
+      monthly: 'MONTHLY ($19/MO)',
+      yearly: 'YEARLY ($190/YR)',
+      yearlySave: '-17%',
+      starterTitle: 'STARTER',
+      starterPrice: '$0',
+      starterDesc: 'Basic evaluation quota.',
+      currentBadge: 'CURRENT',
+      recommendedBadge: 'RECOMMENDED',
+      activeBadge: 'ACTIVE',
+      proTitle: 'PRO SUITE',
+      proDesc: 'Full production suite with max capacity.',
+      activateBtn: 'ACTIVATE PRO MEMBERSHIP',
+      processing: 'PROCESSING...',
+      restore: 'RESTORE SUBSCRIPTION',
+      encryption: '256-BIT ENCRYPTION',
+    },
     common: {
       save: 'Save',
       cancel: 'Cancel',
@@ -612,6 +970,7 @@ export const translations: Record<Language, TranslationSchema> = {
       chat: 'Czat Marketingowy AI',
       projects: 'Projekty',
       history: 'Historia i Ulubione',
+      support: 'Centrum Wsparcia',
       admin: 'Panel Admina & Telemetria',
       settings: 'Ustawienia',
       pricing: 'Cennik',
@@ -732,6 +1091,54 @@ export const translations: Record<Language, TranslationSchema> = {
         blog: 'Blog & SEO',
       },
     },
+    graphics: {
+      title: 'Generator Grafik i Banerów AI',
+      subtitle: 'Generuj profesjonalne oprawy wizualne do postów, relacji Stories, banerów reklamowych i okładek w pełnej rozdzielczości!',
+      badge: 'STUDIO GRAFIKI AI // POSTY & STORIES',
+      textGenBtn: 'Generator Treści Tekstowych',
+      paramsTitle: 'Parametry Grafiki',
+      engineBadge: 'SILNIK PRO: FLUX AI',
+      promptLabel: 'Pomysł / Opis Grafiki',
+      promptRequired: '*',
+      promptHint: 'np. kawa nitro, zegarek luxury, tło biznesowe',
+      promptPlaceholder: 'np. Nowoczesna szklanka kawy cold brew z pływającymi kostkami lodu na ciemnym, marmurowym blacie w złotym świetle...',
+      formatLabel: 'Format & Proporcje Obrazu',
+      styleLabel: 'Styl Artystyczny',
+      overlayTitle: 'Nakładka Tekstowa (Opcjonalna)',
+      autoLayout: 'Automatyczny layout',
+      headlineLabel: 'Główny Nagłówek',
+      headlinePlaceholder: 'np. KICKSTART YOUR SUMMER ⚡️',
+      subheadLabel: 'Podtytuł',
+      subheadPlaceholder: 'np. Rabat 20% dla pierwszych 50 osób',
+      brandLabel: 'Nazwa Marki / Tag',
+      brandPlaceholder: 'np. @ApexBrand',
+      positionLabel: 'Pozycja Napisu',
+      themeLabel: 'Styl Banera',
+      autoEnhanceTitle: 'Autokorekta Promptu przez Gemini AI',
+      autoEnhanceSub: 'Przekształca krótki pomysł w kinowy prompt 8K studio',
+      generateBtn: 'Wygeneruj Grafikę AI',
+      rendering: 'Renderowanie Grafiki FLUX AI...',
+      previewTitle: 'Podgląd Płótna & Nakładki',
+      copyLink: 'Kopiuj Link',
+      downloadPng: 'Pobierz PNG',
+      generatingTitle: 'GENEROWANIE OBRAZU KINOWEGO',
+      generatingSub: 'Model FLUX AI renderuje oświetlenie, detale oraz teksturę w wysokiej rozdzielczości...',
+      noGraphicTitle: 'BRAK WYBRANEJ GRAFIKI',
+      noGraphicSub: 'Wpisz opis po lewej stronie i kliknij „Wygeneruj Grafikę AI”, aby rozpocząć tworzenie oprawy wizualnej!',
+      enhancedPromptLabel: 'Rozwinięty Prompt AI (Kinowy):',
+      historyTitle: 'Twoje Wygenerowane Grafiki',
+      positions: {
+        bottom: 'Dół Obrazu',
+        center: 'Środek (Poster)',
+        top: 'Góra Obrazu',
+      },
+      themes: {
+        dark_glass: 'Ciemne Szkło (Glassmorphism)',
+        light_glass: 'Jasne Szkło (Light Glass)',
+        neon: 'Neonowy Akcent (#00FF41)',
+        clean: 'Minimalistyczny Bez Tła',
+      },
+    },
     rewrite: {
       title: 'AI Przeredaguj & Popraw Treść',
       subtitle: 'Udoskonal istniejący tekst, wzmocnij haczyki lub dostosuj styl do różnych kanałów.',
@@ -828,6 +1235,85 @@ export const translations: Record<Language, TranslationSchema> = {
       copy: 'Kopiuj',
       delete: 'Usuń',
     },
+    support: {
+      title: 'Centrum Wsparcia & Support Chat',
+      subtitle: 'Masz pytanie techniczne, sugestię lub błąd? Porozmawiaj bezpośrednio z naszym zespołem oraz Asystentem AI.',
+      newTicket: 'Nowe Zgłoszenie',
+      yourTickets: 'Twoje Zgłoszenia',
+      noTickets: 'Brak aktywnych zgłoszeń.',
+      noTicketsSub: 'Kliknij „Nowe Zgłoszenie”, aby uzyskać pomoc.',
+      ticketCategory: 'Kategoria',
+      ticketSubject: 'Temat Zgłoszenia',
+      ticketPriority: 'Priorytet',
+      ticketMessage: 'Wiadomość',
+      sendTicket: 'Utwórz Zgłoszenie',
+      replyPlaceholder: 'Napisz odpowiedź do wsparcia...',
+      sendReply: 'Wyślij',
+      selectTicketTitle: 'Wybierz zgłoszenie z listy po lewej',
+      selectTicketSub: 'Lub kliknij przycisk „Nowe Zgłoszenie” powyżej, aby skontaktować się z obsługą klienta.',
+      modalTitle: 'Tworzenie Nowego Zgłoszenia',
+      subjectPlaceholder: 'np. Pytanie o limit generacji w planie Pro',
+      messagePlaceholder: 'Opisz problem lub pytanie ze szczegółami...',
+      startedOn: 'Rozpoczęto:',
+      noMessages: 'Brak wiadomości',
+      categories: {
+        technical: 'Wsparcie Techniczne',
+        billing: 'Płatności & Faktury',
+        generation_quality: 'Jakość Tekstów AI',
+        feature_request: 'Propozycja Funkcji',
+        account: 'Konto & Dostęp',
+      },
+      priorities: {
+        low: 'Niski',
+        normal: 'Normalny',
+        high: 'Wysoki',
+        urgent: 'Pilny (SLA 15min)',
+      },
+      statuses: {
+        open: 'Otwarte',
+        in_progress: 'W trakcie',
+        waiting_user: 'Odpowiedź agenta',
+        resolved: 'Rozwiązane',
+        closed: 'Zamknięte',
+      },
+    },
+    admin: {
+      title: 'Panel Kontroli Admina & Telemetria',
+      subtitle: 'Monitoruj aktywność użytkowników, stan systemu, subskrypcje, flaga funkcji oraz ogłoszenia.',
+      tabs: {
+        overview: 'Przegląd',
+        telemetry: 'Telemetria',
+        feed: 'Aktywność na Żywo',
+        users: 'Zarządzanie Kontami',
+        flags: 'Flagi Funkcji',
+        promotions: 'Promocje & Airdropy',
+        ads: 'AdSense & Reklamy',
+        broadcasts: 'Komunikaty Globalne',
+        support: 'Centrum Supportu',
+      },
+      usersTitle: 'Zarządzanie Kontami Użytkowników',
+      usersSubtitle: 'Zarządzaj rolami, limitami AI, zmianą planu subskrypcji oraz statusem kont.',
+      filterPlan: 'Plan Subskrypcji',
+      allPlans: 'Wszystkie Plany',
+      freePlan: 'Plan Free',
+      proMonthly: 'Pro Miesięczny',
+      proYearly: 'Pro Roczny',
+      filterRole: 'Rola Użytkownika',
+      allRoles: 'Wszystkie Role',
+      userRole: 'Użytkownik',
+      adminRole: 'Administrator',
+      searchUsers: 'Szukaj po imieniu lub e-mailu...',
+      tableUser: 'Użytkownik',
+      tableEmail: 'E-mail',
+      tableRole: 'Rola',
+      tableUsage: 'Zużycie Limitów AI',
+      tableCurrentPlan: 'Aktualny Plan',
+      tableChangePlan: 'Zmień Plan',
+      tableActions: 'Akcje',
+      deleteUserConfirm: 'Czy na pewno chcesz usunąć to konto użytkownika?',
+      noUsersFound: 'Brak kont spełniających kryteria wyszukiwania.',
+      filteredCount: 'Wyświetlanie {count} z {total} kont',
+    },
     settings: {
       title: 'Ustawienia Konta i Preferencje',
       subtitle: 'Zarządzaj profilem, językiem interfejsu, motywem wizualnym i danymi RODO.',
@@ -884,6 +1370,70 @@ export const translations: Record<Language, TranslationSchema> = {
       noResults: 'Brak wyników dla zapytania',
       items: 'elementów',
     },
+    auth: {
+      loginTitle: 'Witaj Ponownie w AI Content Studio',
+      registerTitle: 'Utwórz Nowe Konto',
+      subtitleLogin: 'Zaloguj się, aby uzyskać dostęp do swojego panelu marketingowego.',
+      subtitleRegister: 'Rozpocznij z 15 darmowymi generacjami AI co miesiąc.',
+      emailLabel: 'Adres E-mail',
+      emailPlaceholder: 'jan@example.com',
+      nameLabel: 'Imię i Nazwisko',
+      namePlaceholder: 'Jan Kowalski',
+      refCodeLabel: 'Kod Polecający / Promocyjny (Opcjonalny)',
+      refCodePlaceholder: 'np. PROMO50',
+      loginBtn: 'Zaloguj się do Przestrzeni',
+      registerBtn: 'Załóż Konto i Zacznij za Darmo',
+      orSocial: 'LUB KONTYNUUJ PRZEZ',
+      socialLoginMsg: 'Błyskawiczne logowanie jednym kliknięciem',
+      noAccount: 'Nie masz jeszcze konta?',
+      hasAccount: 'Masz już konto?',
+      switchToRegister: 'Zarejestruj się za darmo',
+      switchToLogin: 'Zaloguj się',
+    },
+    onboarding: {
+      stepOf: 'Krok {step} z 5',
+      welcomeTitle: 'Twórz lepsze treści w kilka sekund.',
+      welcomeDesc: 'Zmień swój marketing z „nie wiem, co dzisiaj opublikować” w gotowe do wydania posty, wiralowe haczyki, CTA, hashtagi i 30-dniowe plany publikacji.',
+      getStarted: 'Rozpocznij',
+      goalTitle: 'Dla kogo tworzysz treści?',
+      goalSub: 'Pomoże to Gemini dostosować szablony do Twojej branży.',
+      platformTitle: 'Na jakich platformach publikujesz?',
+      platformSub: 'Wybierz wszystkie pasujące kanały.',
+      langTitle: 'Wybierz preferowany język',
+      langSub: 'Możesz generować treści w dowolnym języku na każdym ekranie.',
+      brandTitle: 'Utwórz swój pierwszy profil Brand Voice',
+      brandSub: 'Wytrenuj AI na tożsamości swojej marki lub pomiń ten krok.',
+      brandNameLabel: 'Nazwa Marki lub Projektu',
+      brandNamePlaceholder: 'np. Apex Studio / Moja Marka Odzieżowa',
+      websiteLabel: 'Adres Strony WWW',
+      websitePlaceholder: 'https://twojamarka.pl',
+      descLabel: 'Krótki Opis',
+      descPlaceholder: 'Jakie produkty/usługi oferujesz i kim są Twoi klienci?',
+      back: 'Wstecz',
+      continue: 'Dalej',
+      skip: 'Pomiń na razie',
+      finish: 'Zakończ i Przejdź do Generatora',
+    },
+    paywall: {
+      badge: 'STUDIO.RARE // CZŁONKOSTWO PRO',
+      title: 'NIELIMITOWANY PAKIET PRO',
+      subtitle: 'Odblokuj maksymalne limity generacji, profile Brand Voice oraz pełny planer 30 dni.',
+      monthly: 'MIESIĘCZNIE (19$/MC)',
+      yearly: 'ROCZNIE (190$/ROK)',
+      yearlySave: '-17%',
+      starterTitle: 'STARTOWY',
+      starterPrice: '0$',
+      starterDesc: 'Podstawowy limit ewaluacyjny.',
+      currentBadge: 'AKTUALNY',
+      recommendedBadge: 'POLECANY',
+      activeBadge: 'AKTYWNY',
+      proTitle: 'PAKIET PRO',
+      proDesc: 'Pełny zestaw narzędzi produkcyjnych.',
+      activateBtn: 'AKTYWUJ CZŁONKOSTWO PRO',
+      processing: 'PRZETWARZANIE...',
+      restore: 'PRZYWRÓĆ SUBSKRYPCJĘ',
+      encryption: 'SZYFROWANIE 256-BIT',
+    },
     common: {
       save: 'Zapisz',
       cancel: 'Anuluj',
@@ -917,6 +1467,7 @@ export const translations: Record<Language, TranslationSchema> = {
       chat: 'AI-Marketing-Chat',
       projects: 'Projekte',
       history: 'Verlauf & Favoriten',
+      support: 'Support-Center',
       admin: 'Admin & Telemetrie',
       settings: 'Einstellungen',
       pricing: 'Preise',
@@ -1037,6 +1588,54 @@ export const translations: Record<Language, TranslationSchema> = {
         blog: 'Blog & SEO',
       },
     },
+    graphics: {
+      title: 'AI Grafik & Banner Studio',
+      subtitle: 'Erstellen Sie hochauflösende Social-Grafiken, Stories-Cover und Werbebanner mit stilvollen Texten!',
+      badge: 'AI GRAFIK STUDIO // POSTS & STORIES',
+      textGenBtn: 'Text-Generator',
+      paramsTitle: 'Grafik-Parameter',
+      engineBadge: 'PRO-ENGINE: FLUX AI',
+      promptLabel: 'Grafikidee / Beschreibung',
+      promptRequired: '*',
+      promptHint: 'z.B. Cold Brew Kaffee, Luxusuhr, Business-Hintergrund',
+      promptPlaceholder: 'z.B. Modernes Glas Cold-Brew-Kaffee mit Eiswürfeln auf dunklem Marmor in goldenem Studiolicht...',
+      formatLabel: 'Bildformat & Proportionen',
+      styleLabel: 'Künstlerischer Stil',
+      overlayTitle: 'Text-Overlay (Optional)',
+      autoLayout: 'Automatisches Layout',
+      headlineLabel: 'Hauptüberschrift',
+      headlinePlaceholder: 'z.B. KICKSTART YOUR SUMMER ⚡️',
+      subheadLabel: 'Unterüberschrift',
+      subheadPlaceholder: 'z.B. 20% Rabatt für die ersten 50 Besteller',
+      brandLabel: 'Markenname / Tag',
+      brandPlaceholder: 'z.B. @ApexBrand',
+      positionLabel: 'Textposition',
+      themeLabel: 'Banner-Stil',
+      autoEnhanceTitle: 'Gemini KI-Prompt-Optimierung',
+      autoEnhanceSub: 'Verwandelt einfache Eingaben in ein kosmisches 8K-Studioprompt',
+      generateBtn: 'KI-Grafik generieren',
+      rendering: 'FLUX AI Grafik wird gerendert...',
+      previewTitle: 'Leinwand & Overlay-Vorschau',
+      copyLink: 'Link kopieren',
+      downloadPng: 'PNG herunterladen',
+      generatingTitle: 'BILD WIRD GENERIERT',
+      generatingSub: 'FLUX-KI-Modell rendert Licht, Texturen und Details in hoher Auflösung...',
+      noGraphicTitle: 'KEINE GRAFIK AUSGEWÄHLT',
+      noGraphicSub: 'Geben Sie links eine Beschreibung ein und klicken Sie auf „KI-Grafik generieren“!',
+      enhancedPromptLabel: 'Erweitertes KI-Studio-Prompt:',
+      historyTitle: 'Ihre generierten Grafiken',
+      positions: {
+        bottom: 'Bild unten',
+        center: 'Bild Mitte (Poster)',
+        top: 'Bild oben',
+      },
+      themes: {
+        dark_glass: 'Dunkles Glas (Glassmorphism)',
+        light_glass: 'Helles Glas (Light Glass)',
+        neon: 'Neon-Akzent (#00FF41)',
+        clean: 'Minimalistisch ohne Hintergrund',
+      },
+    },
     rewrite: {
       title: 'KI-Textoptimierung & Umschreiben',
       subtitle: 'Verfeinern Sie bestehende Texte, schärfen Sie virale Hooks oder passen Sie den Tonfall an.',
@@ -1133,6 +1732,85 @@ export const translations: Record<Language, TranslationSchema> = {
       copy: 'Kopieren',
       delete: 'Löschen',
     },
+    support: {
+      title: 'Support-Center & Kundenservice-Chat',
+      subtitle: 'Haben Sie eine technische Frage oder Anregung? Sprechen Sie direkt mit unserem Team & KI-Assistenten.',
+      newTicket: 'Neues Ticket',
+      yourTickets: 'Ihre Tickets',
+      noTickets: 'Keine aktiven Tickets',
+      noTicketsSub: 'Klicken Sie oben auf „Neues Ticket“, um Unterstützung zu erhalten.',
+      ticketCategory: 'Kategorie',
+      ticketSubject: 'Betreff',
+      ticketPriority: 'Priorität',
+      ticketMessage: 'Nachricht',
+      sendTicket: 'Ticket erstellen',
+      replyPlaceholder: 'Antwort an den Support schreiben...',
+      sendReply: 'Senden',
+      selectTicketTitle: 'Wählen Sie links ein Ticket aus',
+      selectTicketSub: 'Oder klicken Sie oben auf „Neues Ticket“, um Kontakt aufzunehmen.',
+      modalTitle: 'Neues Ticket erstellen',
+      subjectPlaceholder: 'z.B. Frage zum Pro-Generierungslimit',
+      messagePlaceholder: 'Beschreiben Sie Ihr Anliegen im Detail...',
+      startedOn: 'Erstellt am:',
+      noMessages: 'Noch keine Nachrichten',
+      categories: {
+        technical: 'Technischer Support',
+        billing: 'Abrechnung & Rechnungen',
+        generation_quality: 'KI-Textqualität',
+        feature_request: 'Funktionswunsch',
+        account: 'Konto & Zugang',
+      },
+      priorities: {
+        low: 'Niedrig',
+        normal: 'Normal',
+        high: 'Hoch',
+        urgent: 'Dringend (15 Min SLA)',
+      },
+      statuses: {
+        open: 'Offen',
+        in_progress: 'In Bearbeitung',
+        waiting_user: 'Agenten-Antwort',
+        resolved: 'Gelöst',
+        closed: 'Geschlossen',
+      },
+    },
+    admin: {
+      title: 'Admin-Kontrollzentrum & Telemetrie',
+      subtitle: 'Überwachen Sie Benutzeraktivitäten, Systemstatus, Abonnements, Feature-Flags und Mitteilungen.',
+      tabs: {
+        overview: 'Übersicht',
+        telemetry: 'Telemetrie',
+        feed: 'Live-Aktivität',
+        users: 'Benutzerkonten',
+        flags: 'Feature-Flags',
+        promotions: 'Aktionen & Airdrops',
+        ads: 'AdSense & Werbung',
+        broadcasts: 'Mitteilungen',
+        support: 'Support-Hub',
+      },
+      usersTitle: 'Benutzerverwaltung & Abonnements',
+      usersSubtitle: 'Verwalten Sie Rollen, KI-Kontingente, Tarifänderungen und Kontostatus.',
+      filterPlan: 'Abonnement-Tarif',
+      allPlans: 'Alle Tarife',
+      freePlan: 'Free-Tarif',
+      proMonthly: 'Pro Monatlich',
+      proYearly: 'Pro Jährlich',
+      filterRole: 'Rolle',
+      allRoles: 'Alle Rollen',
+      userRole: 'Benutzer',
+      adminRole: 'Administrator',
+      searchUsers: 'Nach Name oder E-Mail suchen...',
+      tableUser: 'Benutzer',
+      tableEmail: 'E-Mail',
+      tableRole: 'Rolle',
+      tableUsage: 'KI-Kontingent-Nutzung',
+      tableCurrentPlan: 'Aktueller Tarif',
+      tableChangePlan: 'Tarif ändern',
+      tableActions: 'Aktionen',
+      deleteUserConfirm: 'Möchten Sie dieses Konto wirklich löschen?',
+      noUsersFound: 'Keine Konten gefunden, die den Filtern entsprechen.',
+      filteredCount: 'Zeige {count} von {total} Konten',
+    },
     settings: {
       title: 'Kontoeinstellungen & Präferenzen',
       subtitle: 'Verwalten Sie Ihr Profil, Spracheinstellungen, Farbmodus und DSGVO-Datenschutz.',
@@ -1188,6 +1866,70 @@ export const translations: Record<Language, TranslationSchema> = {
       brands: 'Brand Voices',
       noResults: 'Keine Ergebnisse gefunden für',
       items: 'Elemente',
+    },
+    auth: {
+      loginTitle: 'Willkommen zurück bei AI Content Studio',
+      registerTitle: 'Konto erstellen',
+      subtitleLogin: 'Geben Sie Ihre Anmeldedaten ein, um auf Ihren Arbeitsbereich zuzugreifen.',
+      subtitleRegister: 'Starten Sie mit 15 kostenlosen KI-Generierungen jeden Monat.',
+      emailLabel: 'E-Mail-Adresse',
+      emailPlaceholder: 'name@example.com',
+      nameLabel: 'Vollständiger Name',
+      namePlaceholder: 'Max Mustermann',
+      refCodeLabel: 'Empfehlungs- / Aktionscode (Optional)',
+      refCodePlaceholder: 'z.B. PROMO50',
+      loginBtn: 'Im Arbeitsbereich anmelden',
+      registerBtn: 'Konto erstellen & kostenlos starten',
+      orSocial: 'ODER WEITER MIT',
+      socialLoginMsg: 'Sofortige 1-Klick-Authentifizierung',
+      noAccount: 'Noch kein Konto?',
+      hasAccount: 'Bereits ein Konto vorhanden?',
+      switchToRegister: 'Kostenlos registrieren',
+      switchToLogin: 'Anmelden',
+    },
+    onboarding: {
+      stepOf: 'Schritt {step} von 5',
+      welcomeTitle: 'Erstellen Sie bessere Inhalte in Sekunden.',
+      welcomeDesc: 'Verwandeln Sie Ihr Marketing von "Ich weiß nicht, was ich heute posten soll" in veröffentlichungsreife Beiträge, virale Hooks, CTAs und 30-Tage-Redaktionspläne.',
+      getStarted: 'Jetzt starten',
+      goalTitle: 'Wofür erstellen Sie Inhalte?',
+      goalSub: 'Dies hilft Gemini, Vorlagen an Ihre Nische anzupassen.',
+      platformTitle: 'Auf welchen Plattformen veröffentlichen Sie?',
+      platformSub: 'Wählen Sie alle zutreffenden Kanäle aus.',
+      langTitle: 'Wählen Sie Ihre bevorzugte Sprache',
+      langSub: 'Sie können jederzeit auf jedem Bildschirm in anderen Sprachen generieren.',
+      brandTitle: 'Erstellen Sie Ihre erste Brand Voice',
+      brandSub: 'Trainieren Sie die KI auf Ihre Markenidentität oder überspringen Sie diesen Schritt.',
+      brandNameLabel: 'Marken- oder Projektname',
+      brandNamePlaceholder: 'z.B. Apex Studio / Meine Bekleidungsmarke',
+      websiteLabel: 'Website-URL',
+      websitePlaceholder: 'https://ihremarke.de',
+      descLabel: 'Kurzbeschreibung',
+      descPlaceholder: 'Welche Produkte/Dienstleistungen bieten Sie an und wer ist Ihre Zielgruppe?',
+      back: 'Zurück',
+      continue: 'Weiter',
+      skip: 'Vorerst überspringen',
+      finish: 'Fertigstellen & Erstellung starten',
+    },
+    paywall: {
+      badge: 'STUDIO.RARE // PRO-MITGLIEDSCHAFT',
+      title: 'UNBEGRENZTE OMNICHANNEL-SUITE',
+      subtitle: 'Erweitern Sie Ihr Generierungskontingent, Brand-Voice-Speicher und den 30-Tage-Redaktionsplaner.',
+      monthly: 'MONATLICH ($19/MONAT)',
+      yearly: 'JÄHRLICH ($190/JAHR)',
+      yearlySave: '-17%',
+      starterTitle: 'STARTER',
+      starterPrice: '$0',
+      starterDesc: 'Basis-Testkontingent.',
+      currentBadge: 'AKTUELL',
+      recommendedBadge: 'EMPFOHLEN',
+      activeBadge: 'AKTIV',
+      proTitle: 'PRO-SUITE',
+      proDesc: 'Vollständige Produktionssuite mit maximaler Kapazität.',
+      activateBtn: 'PRO-MITGLIEDSCHAFT AKTIVIEREN',
+      processing: 'VERARBEITUNG...',
+      restore: 'ABONNEMENT WIEDERHERSTELLEN',
+      encryption: '256-BIT-VERSCHLÜSSELUNG',
     },
     common: {
       save: 'Speichern',

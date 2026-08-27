@@ -1725,6 +1725,15 @@ apiRouter.put('/admin/users/:id/plan', async (req: Request, res: Response) => {
   return res.json({ user: updated });
 });
 
+apiRouter.delete('/admin/users/:id', async (req: Request, res: Response) => {
+  const { id } = req.params;
+  const deleted = await db.deleteUser(id);
+  if (!deleted) {
+    return res.status(404).json({ error: 'Użytkownik nie został znaleziony' });
+  }
+  return res.json({ success: true, message: 'Konto zostało usunięte' });
+});
+
 apiRouter.get('/admin/feature-flags', (req: Request, res: Response) => {
   const flagsRecord: Record<string, boolean> = {};
   if (Array.isArray(db.raw.featureFlags)) {

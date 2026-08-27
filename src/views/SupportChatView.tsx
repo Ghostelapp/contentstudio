@@ -18,7 +18,7 @@ import {
 import { SupportCategory, SupportPriority, SupportStatus, SupportTicket } from '../types';
 
 export const SupportChatView: React.FC = () => {
-  const { token, user, showToast } = useApp();
+  const { token, user, showToast, t } = useApp();
 
   const [tickets, setTickets] = useState<SupportTicket[]>([]);
   const [activeTicket, setActiveTicket] = useState<SupportTicket | null>(null);
@@ -137,15 +137,15 @@ export const SupportChatView: React.FC = () => {
   const getStatusBadge = (status: SupportStatus) => {
     switch (status) {
       case 'open':
-        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">Otwarte</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">{t.support.statuses.open}</span>;
       case 'in_progress':
-        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">W trakcie</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">{t.support.statuses.in_progress}</span>;
       case 'waiting_user':
-        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Odpowiedź agenta</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">{t.support.statuses.waiting_user}</span>;
       case 'resolved':
-        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Rozwiązane</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">{t.support.statuses.resolved}</span>;
       default:
-        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">Zamknięte</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">{t.support.statuses.closed}</span>;
     }
   };
 
@@ -156,10 +156,10 @@ export const SupportChatView: React.FC = () => {
         <div className="space-y-1">
           <h1 className="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white tracking-tight flex items-center gap-2.5">
             <LifeBuoy className="w-6 h-6 text-indigo-600" />
-            <span>Centrum Wsparcia & Support Chat</span>
+            <span>{t.support.title}</span>
           </h1>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            Masz pytanie techniczne, sugestię lub błąd? Porozmawiaj bezpośrednio z naszym zespołem oraz Asystentem AI.
+            {t.support.subtitle}
           </p>
         </div>
 
@@ -168,7 +168,7 @@ export const SupportChatView: React.FC = () => {
           className="py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow-xs transition-colors shrink-0"
         >
           <Plus className="w-4 h-4" />
-          <span>Nowe Zgłoszenie</span>
+          <span>{t.support.newTicket}</span>
         </button>
       </div>
 
@@ -178,7 +178,7 @@ export const SupportChatView: React.FC = () => {
         <div className="lg:col-span-4 p-4 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-3 flex flex-col justify-between">
           <div className="space-y-3">
             <div className="flex items-center justify-between px-2">
-              <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Twoje Zgłoszenia ({tickets.length})</span>
+              <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">{t.support.yourTickets} ({tickets.length})</span>
               <button
                 onClick={fetchTickets}
                 className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
@@ -191,16 +191,16 @@ export const SupportChatView: React.FC = () => {
             {tickets.length === 0 ? (
               <div className="p-6 text-center space-y-3 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-2xl">
                 <HelpCircle className="w-8 h-8 text-zinc-300 mx-auto" />
-                <p className="text-xs text-zinc-500">Brak aktywnych zgłoszeń. Kliknij „Nowe Zgłoszenie”, aby uzyskać pomoc.</p>
+                <p className="text-xs text-zinc-500">{t.support.noTicketsSub}</p>
               </div>
             ) : (
               <div className="space-y-2 max-h-[480px] overflow-y-auto pr-1">
-                {tickets.map((t) => {
-                  const isSelected = activeTicket?.id === t.id;
+                {tickets.map((tItem) => {
+                  const isSelected = activeTicket?.id === tItem.id;
                   return (
                     <button
-                      key={t.id}
-                      onClick={() => setActiveTicket(t)}
+                      key={tItem.id}
+                      onClick={() => setActiveTicket(tItem)}
                       className={`w-full p-3.5 rounded-2xl text-left transition-all border ${
                         isSelected
                           ? 'bg-indigo-50/60 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800 shadow-xs'
@@ -208,15 +208,15 @@ export const SupportChatView: React.FC = () => {
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2 mb-1">
-                        <span className="text-[10px] font-mono text-zinc-400">#{t.id}</span>
-                        {getStatusBadge(t.status)}
+                        <span className="text-[10px] font-mono text-zinc-400">#{tItem.id}</span>
+                        {getStatusBadge(tItem.status)}
                       </div>
-                      <h4 className="text-xs font-bold text-zinc-900 dark:text-white line-clamp-1">{t.subject}</h4>
+                      <h4 className="text-xs font-bold text-zinc-900 dark:text-white line-clamp-1">{tItem.subject}</h4>
                       <p className="text-[11px] text-zinc-500 dark:text-zinc-400 line-clamp-1 mt-1">
-                        {t.messages[t.messages.length - 1]?.content || 'Brak wiadomości'}
+                        {tItem.messages[tItem.messages.length - 1]?.content || t.support.noMessages}
                       </p>
                       <span className="text-[10px] text-zinc-400 block mt-2">
-                        {new Date(t.lastMessageAt).toLocaleString()}
+                        {new Date(tItem.lastMessageAt).toLocaleString()}
                       </span>
                     </button>
                   );
@@ -235,14 +235,14 @@ export const SupportChatView: React.FC = () => {
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-mono font-bold text-indigo-600">#{activeTicket.id}</span>
-                    <span className="text-xs font-bold text-zinc-400 uppercase">• Kategoria: {activeTicket.category}</span>
+                    <span className="text-xs font-bold text-zinc-400 uppercase">• {t.support.ticketCategory}: {t.support.categories[activeTicket.category as keyof typeof t.support.categories] || activeTicket.category}</span>
                     {getStatusBadge(activeTicket.status)}
                   </div>
                   <h3 className="text-base font-black text-zinc-900 dark:text-white">{activeTicket.subject}</h3>
                 </div>
 
                 <div className="text-right text-[11px] text-zinc-400">
-                  Rozpoczęto: {new Date(activeTicket.createdAt).toLocaleDateString()}
+                  {t.support.startedOn} {new Date(activeTicket.createdAt).toLocaleDateString()}
                 </div>
               </div>
 
@@ -295,7 +295,7 @@ export const SupportChatView: React.FC = () => {
                   type="text"
                   value={newMessageText}
                   onChange={(e) => setNewMessageText(e.target.value)}
-                  placeholder="Napisz odpowiedź do wsparcia..."
+                  placeholder={t.support.replyPlaceholder}
                   className="flex-1 py-3 px-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-medium text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
                 <button
@@ -304,15 +304,15 @@ export const SupportChatView: React.FC = () => {
                   className="py-3 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-bold flex items-center gap-2 transition-colors shrink-0"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Wyślij</span>
+                  <span>{t.support.sendReply}</span>
                 </button>
               </form>
             </>
           ) : (
             <div className="flex-1 flex flex-col items-center justify-center text-center p-8 space-y-3">
               <LifeBuoy className="w-12 h-12 text-zinc-300" />
-              <h3 className="text-base font-bold text-zinc-900 dark:text-white">Wybierz zgłoszenie z listy po lewej</h3>
-              <p className="text-xs text-zinc-500 max-w-sm">Lub kliknij przycisk „Nowe Zgłoszenie” powyżej, aby skontaktować się z działem obsługi klienta.</p>
+              <h3 className="text-base font-bold text-zinc-900 dark:text-white">{t.support.selectTicketTitle}</h3>
+              <p className="text-xs text-zinc-500 max-w-sm">{t.support.selectTicketSub}</p>
             </div>
           )}
         </div>
@@ -325,7 +325,7 @@ export const SupportChatView: React.FC = () => {
             <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-zinc-800">
               <h3 className="text-base font-black text-zinc-900 dark:text-white flex items-center gap-2">
                 <LifeBuoy className="w-5 h-5 text-indigo-600" />
-                <span>Tworzenie Nowego Zgłoszenia</span>
+                <span>{t.support.modalTitle}</span>
               </h3>
               <button
                 onClick={() => setIsNewTicketOpen(false)}
@@ -337,12 +337,12 @@ export const SupportChatView: React.FC = () => {
 
             <form onSubmit={handleCreateTicket} className="space-y-4">
               <div className="space-y-1">
-                <label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">Temat Zgłoszenia</label>
+                <label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">{t.support.ticketSubject}</label>
                 <input
                   type="text"
                   value={newSubject}
                   onChange={(e) => setNewSubject(e.target.value)}
-                  placeholder="np. Pytanie o limit generacji w planie Pro"
+                  placeholder={t.support.subjectPlaceholder}
                   className="w-full py-2.5 px-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-medium text-zinc-900 dark:text-white"
                   required
                 />
@@ -350,41 +350,41 @@ export const SupportChatView: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">Kategoria</label>
+                  <label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">{t.support.ticketCategory}</label>
                   <select
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value as SupportCategory)}
                     className="w-full py-2.5 px-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-medium text-zinc-900 dark:text-white"
                   >
-                    <option value="technical">Wsparcie Techniczne</option>
-                    <option value="billing">Płatności & Faktury</option>
-                    <option value="generation_quality">Jakość Tekstów AI</option>
-                    <option value="feature_request">Propozycja Funkcji</option>
-                    <option value="account">Konto & Dostęp</option>
+                    <option value="technical">{t.support.categories.technical}</option>
+                    <option value="billing">{t.support.categories.billing}</option>
+                    <option value="generation_quality">{t.support.categories.generation_quality}</option>
+                    <option value="feature_request">{t.support.categories.feature_request}</option>
+                    <option value="account">{t.support.categories.account}</option>
                   </select>
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">Priorytet</label>
+                  <label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">{t.support.ticketPriority}</label>
                   <select
                     value={newPriority}
                     onChange={(e) => setNewPriority(e.target.value as SupportPriority)}
                     className="w-full py-2.5 px-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-medium text-zinc-900 dark:text-white"
                   >
-                    <option value="low">Niski</option>
-                    <option value="normal">Normalny</option>
-                    <option value="high">Wysoki</option>
-                    <option value="urgent">Pilny (SLA 15min)</option>
+                    <option value="low">{t.support.priorities.low}</option>
+                    <option value="normal">{t.support.priorities.normal}</option>
+                    <option value="high">{t.support.priorities.high}</option>
+                    <option value="urgent">{t.support.priorities.urgent}</option>
                   </select>
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">Wiadomość</label>
+                <label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">{t.support.ticketMessage}</label>
                 <textarea
                   value={initialMessage}
                   onChange={(e) => setInitialMessage(e.target.value)}
-                  placeholder="Opisz problem lub pytanie ze szczegółami..."
+                  placeholder={t.support.messagePlaceholder}
                   rows={4}
                   className="w-full py-2.5 px-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-medium text-zinc-900 dark:text-white"
                   required
@@ -397,7 +397,7 @@ export const SupportChatView: React.FC = () => {
                   onClick={() => setIsNewTicketOpen(false)}
                   className="py-2.5 px-4 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-bold"
                 >
-                  Anuluj
+                  {t.common.cancel}
                 </button>
                 <button
                   type="submit"
@@ -405,7 +405,7 @@ export const SupportChatView: React.FC = () => {
                   className="py-2.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-2"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Utwórz Zgłoszenie</span>
+                  <span>{t.support.sendTicket}</span>
                 </button>
               </div>
             </form>

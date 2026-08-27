@@ -49,13 +49,13 @@ export const PaywallModal: React.FC = () => {
         <div className="text-center space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#1A1A1A] text-zinc-300 border border-[#2A2A2A] font-mono text-[10px] uppercase tracking-widest">
             <div className="w-2 h-2 rounded-full bg-[#00FF41]"></div>
-            <span>STUDIO.RARE // PRO MEMBERSHIP</span>
+            <span>{t.paywall.badge}</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight font-display">
-            UNLIMITED OMNICHANNEL SUITE
+            {t.paywall.title}
           </h2>
           <p className="text-xs text-zinc-400 max-w-md mx-auto">
-            Upgrade your generation quota, brand voice memory banks, and 30-day editorial planning matrix.
+            {t.paywall.subtitle}
           </p>
         </div>
 
@@ -70,7 +70,7 @@ export const PaywallModal: React.FC = () => {
                   : 'text-zinc-400 hover:text-white'
               }`}
             >
-              MONTHLY ($19/MO)
+              {t.paywall.monthly}
             </button>
             <button
               onClick={() => setBillingCycle('yearly')}
@@ -80,7 +80,7 @@ export const PaywallModal: React.FC = () => {
                   : 'text-zinc-400 hover:text-white'
               }`}
             >
-              <span>YEARLY ($190/YR)</span>
+              <span>{t.paywall.yearly}</span>
               <span className="bg-[#00FF41] text-black text-[9px] px-1.5 py-0.2 rounded font-black">
                 -17%
               </span>
@@ -97,29 +97,29 @@ export const PaywallModal: React.FC = () => {
                 <span className="text-[10px] font-mono font-bold uppercase text-zinc-500 tracking-wider">PLAN_01</span>
                 {currentPlan === 'free' && (
                   <span className="text-[9px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-[#222222] text-zinc-300">
-                    CURRENT
+                    {t.paywall.currentBadge}
                   </span>
                 )}
               </div>
-              <h3 className="text-base font-black uppercase text-white font-display mt-1">STARTER</h3>
-              <div className="mt-2 text-3xl font-black text-white font-display">$0</div>
-              <p className="text-xs text-zinc-400 mt-1">Basic evaluation quota.</p>
+              <h3 className="text-base font-black uppercase text-white font-display mt-1">{t.paywall.starterTitle}</h3>
+              <div className="mt-2 text-3xl font-black text-white font-display">{t.paywall.starterPrice}</div>
+              <p className="text-xs text-zinc-400 mt-1">{t.paywall.starterDesc}</p>
 
               <ul className="mt-4 space-y-2 text-xs font-mono text-zinc-300">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-zinc-600 shrink-0" />
-                  <span>15 generations / mo</span>
+                  <span>{t.pricing.features.generationsFree}</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-zinc-600 shrink-0" />
-                  <span>1 Brand Voice profile</span>
+                  <span>{t.pricing.features.brandVoicesFree}</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-zinc-600 shrink-0" />
-                  <span>Standard templates</span>
+                  <span>{t.pricing.features.modelsFree}</span>
                 </li>
                 <li className="flex items-center gap-2 text-zinc-600 line-through">
-                  <span>30-Day Content Planner</span>
+                  <span>{t.pricing.features.plannerFree}</span>
                 </li>
               </ul>
             </div>
@@ -129,7 +129,7 @@ export const PaywallModal: React.FC = () => {
           <div className="p-5 rounded-xl border-2 border-white bg-[#161616] relative flex flex-col justify-between shadow-2xl">
             <div className="absolute -top-3 right-4 bg-white text-black text-[9px] font-mono font-black uppercase px-2.5 py-0.5 rounded shadow-sm flex items-center gap-1">
               <Star className="w-3 h-3 fill-black" />
-              RECOMMENDED
+              {t.paywall.recommendedBadge}
             </div>
 
             <div>
@@ -137,45 +137,45 @@ export const PaywallModal: React.FC = () => {
                 <span className="text-[10px] font-mono font-bold uppercase text-[#00FF41] tracking-wider">PLAN_02</span>
                 {(currentPlan === 'pro_monthly' || currentPlan === 'pro_yearly') && (
                   <span className="text-[9px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-[#00FF41] text-black">
-                    ACTIVE
+                    {t.paywall.activeBadge}
                   </span>
                 )}
               </div>
               <h3 className="text-base font-black uppercase text-white font-display mt-1">
-                {billingCycle === 'yearly' ? 'PRO YEARLY' : 'PRO MONTHLY'}
+                {t.paywall.proTitle}
               </h3>
               <div className="mt-2 flex items-baseline gap-1">
                 <span className="text-3xl font-black text-white font-display">
                   ${billingCycle === 'yearly' ? '190' : '19'}
                 </span>
                 <span className="text-xs font-mono text-zinc-400">
-                  {billingCycle === 'yearly' ? '/YEAR' : '/MONTH'}
+                  {billingCycle === 'yearly' ? t.paywall.yearly : t.paywall.monthly}
                 </span>
               </div>
               <p className="text-xs text-zinc-400 mt-1">
-                Full production suite with max capacity.
+                {t.paywall.proDesc}
               </p>
 
               <ul className="mt-4 space-y-2 text-xs font-mono text-zinc-200">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#00FF41] shrink-0" />
-                  <span className="font-bold">{proConfig.entitlements.maxGenerationsPerMonth} generations / mo</span>
+                  <span className="font-bold">{proConfig.entitlements.maxGenerationsPerMonth} {t.pricing.features.generationsProMonthly}</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#00FF41] shrink-0" />
-                  <span>Up to {proConfig.entitlements.maxBrandVoices} Brand Voices</span>
+                  <span>{t.pricing.features.brandVoicesPro}</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#00FF41] shrink-0" />
-                  <span className="font-bold">30-Day Campaign Planner</span>
+                  <span className="font-bold">{t.pricing.features.plannerPro}</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#00FF41] shrink-0" />
-                  <span>Marketing Chat Strategist</span>
+                  <span>{t.pricing.features.modelsPro}</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#00FF41] shrink-0" />
-                  <span>3x Multi-Variant Variations</span>
+                  <span>{t.pricing.features.export}</span>
                 </li>
               </ul>
             </div>
@@ -186,7 +186,7 @@ export const PaywallModal: React.FC = () => {
               className="w-full mt-5 py-3 px-4 rounded-lg bg-white hover:bg-zinc-200 text-black font-black text-xs uppercase tracking-widest shadow-md active:scale-98 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
             >
               <Sparkles className="w-4 h-4" />
-              <span>{isProcessing ? 'PROCESSING...' : `ACTIVATE ${proConfig.name.toUpperCase()}`}</span>
+              <span>{isProcessing ? t.paywall.processing : t.paywall.activateBtn}</span>
             </button>
           </div>
         </div>
@@ -199,13 +199,13 @@ export const PaywallModal: React.FC = () => {
             className="flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors uppercase text-[11px]"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>RESTORE SUBSCRIPTION</span>
+            <span>{t.paywall.restore}</span>
           </button>
 
           <div className="flex items-center gap-4 text-[10px] text-zinc-400 uppercase">
             <span className="flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-[#00FF41]" />
-              256-BIT ENCRYPTION
+              {t.paywall.encryption}
             </span>
           </div>
         </div>

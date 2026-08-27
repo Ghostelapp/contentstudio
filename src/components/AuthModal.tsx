@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 
 export const AuthModal: React.FC = () => {
-  const { isAuthModalOpen, closeAuthModal, authModalInitialTab, login, register, loginWithProvider, showToast } = useApp();
+  const { isAuthModalOpen, closeAuthModal, authModalInitialTab, login, register, loginWithProvider, showToast, t } = useApp();
 
   const [activeTab, setActiveTab] = useState<'login' | 'register'>(authModalInitialTab || 'login');
   const [email, setEmail] = useState('');
@@ -29,7 +29,7 @@ export const AuthModal: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) {
-      showToast('Wprowadź adres e-mail', 'error');
+      showToast(t.auth.emailPlaceholder, 'error');
       return;
     }
 
@@ -105,15 +105,15 @@ export const AuthModal: React.FC = () => {
         <div className="text-center space-y-2 mb-6">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1A1A1A] text-zinc-300 border border-[#2A2A2A] font-mono text-[10px] uppercase tracking-widest">
             <Sparkles className="w-3.5 h-3.5 text-[#00FF41]" />
-            <span>STUDIO.RARE // BEZPIECZNA AUTORYZACJA</span>
+            <span>AUTH & IDENTITY</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight font-display">
-            {activeTab === 'login' ? 'Witaj ponownie!' : 'Utwórz nowe konto'}
+            {activeTab === 'login' ? t.auth.loginTitle : t.auth.registerTitle}
           </h2>
           <p className="text-xs text-zinc-400">
             {activeTab === 'login'
-              ? 'Zaloguj się, aby uzyskać dostęp do generatora treści i panelu marki'
-              : 'Dołącz teraz, aby otrzymać 50 darmowych generacji AI miesięcznie!'}
+              ? t.auth.subtitleLogin
+              : t.auth.subtitleRegister}
           </p>
         </div>
 
@@ -127,7 +127,7 @@ export const AuthModal: React.FC = () => {
                 : 'text-zinc-400 hover:text-white'
             }`}
           >
-            Zaloguj się
+            {t.auth.loginTitle}
           </button>
           <button
             onClick={() => setActiveTab('register')}
@@ -137,14 +137,14 @@ export const AuthModal: React.FC = () => {
                 : 'text-zinc-400 hover:text-white'
             }`}
           >
-            Rejestracja
+            {t.auth.registerTitle}
           </button>
         </div>
 
         {/* Social Authentication Providers Grid */}
         <div className="space-y-3 mb-6">
           <div className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 font-bold text-center">
-            Szybkie logowanie jednym kliknięciem
+            {t.auth.orSocial}
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
@@ -172,7 +172,7 @@ export const AuthModal: React.FC = () => {
                   d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
                 />
               </svg>
-              <span>{socialLoading === 'google' ? 'Łączenie...' : 'Google'}</span>
+              <span>{socialLoading === 'google' ? 'Connecting...' : 'Google'}</span>
             </button>
 
             {/* Apple ID */}
@@ -184,7 +184,7 @@ export const AuthModal: React.FC = () => {
               <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 170 170">
                 <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.34.13-9.14-1.9-14.4-6.09-3.41-2.73-7.3-7.42-11.68-14.07-6.28-9.45-11.28-19.98-15.01-31.59-3.73-11.62-5.6-22.75-5.6-33.39 0-14.31 3.65-26.15 10.96-35.53 7.31-9.38 16.51-14.17 27.61-14.38 4.83 0 10.12 1.25 15.88 3.74 5.76 2.49 9.87 3.74 12.33 3.74 2.13 0 6.3-1.29 12.52-3.87 6.22-2.58 11.48-3.79 15.78-3.63 9.42.53 17.5 3.82 24.23 9.88 5.66 5.09 9.94 11.39 12.84 18.9-12.51 7.57-18.66 17.84-18.45 30.82.21 10.15 4.12 18.68 11.73 25.59 7.61 6.91 16.51 10.74 26.7 11.49-2.35 7.15-5.46 13.91-9.33 20.27zM119.22 31.84c0-6.91 2.51-13.72 7.53-20.43 5.02-6.71 11.47-10.99 19.35-12.84.43 2.13.64 4.15.64 6.07 0 7.03-2.56 13.92-7.68 20.67-5.12 6.75-11.52 11.02-19.2 12.81-.11-1.81-.64-4.24-.64-6.28z" />
               </svg>
-              <span>{socialLoading === 'apple' ? 'Łączenie...' : 'Apple ID'}</span>
+              <span>{socialLoading === 'apple' ? 'Connecting...' : 'Apple ID'}</span>
             </button>
 
             {/* GitHub */}
@@ -196,7 +196,7 @@ export const AuthModal: React.FC = () => {
               <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
               </svg>
-              <span>{socialLoading === 'github' ? 'Łączenie...' : 'GitHub'}</span>
+              <span>{socialLoading === 'github' ? 'Connecting...' : 'GitHub'}</span>
             </button>
 
             {/* Microsoft */}
@@ -211,7 +211,7 @@ export const AuthModal: React.FC = () => {
                 <path fill="#05a6f0" d="M1 12h10v10H1z" />
                 <path fill="#ffba08" d="M12 12h10v10H12z" />
               </svg>
-              <span>{socialLoading === 'microsoft' ? 'Łączenie...' : 'Microsoft'}</span>
+              <span>{socialLoading === 'microsoft' ? 'Connecting...' : 'Microsoft'}</span>
             </button>
           </div>
 
@@ -225,7 +225,7 @@ export const AuthModal: React.FC = () => {
               <svg className="w-4 h-4 fill-[#1877F2] shrink-0" viewBox="0 0 24 24">
                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
-              <span>{socialLoading === 'facebook' ? 'Łączenie...' : 'Facebook'}</span>
+              <span>{socialLoading === 'facebook' ? 'Connecting...' : 'Facebook'}</span>
             </button>
 
             {/* Biometric Passkey / Touch ID */}
@@ -235,7 +235,7 @@ export const AuthModal: React.FC = () => {
               className="py-2.5 px-3 rounded-xl bg-[#161616] hover:bg-[#222222] border border-[#2B2B2B] text-xs font-bold text-emerald-400 transition-all flex items-center justify-center gap-2 hover:border-emerald-500/50 active:scale-98 disabled:opacity-50"
             >
               <Fingerprint className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>{socialLoading === 'passkey' ? 'Skanowanie...' : 'Passkey'}</span>
+              <span>{socialLoading === 'passkey' ? 'Scanning...' : 'Passkey'}</span>
             </button>
           </div>
         </div>
@@ -246,7 +246,7 @@ export const AuthModal: React.FC = () => {
             <div className="w-full border-t border-[#262626]"></div>
           </div>
           <div className="relative flex justify-center text-[10px] uppercase font-mono font-bold tracking-widest">
-            <span className="bg-[#0D0D0D] px-3 text-zinc-400">LUB ADRES E-MAIL</span>
+            <span className="bg-[#0D0D0D] px-3 text-zinc-400">{t.auth.socialLoginMsg}</span>
           </div>
         </div>
 
@@ -256,13 +256,13 @@ export const AuthModal: React.FC = () => {
             <div className="space-y-1">
               <label className="text-[11px] font-bold text-zinc-300 flex items-center gap-1.5">
                 <UserIcon className="w-3.5 h-3.5 text-zinc-400" />
-                <span>Twoje Imię / Nazwa Marki</span>
+                <span>{t.auth.nameLabel}</span>
               </label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="np. Anna Kowalska"
+                placeholder={t.auth.namePlaceholder}
                 className="w-full py-2.5 px-3.5 rounded-xl bg-[#141414] border border-[#2B2B2B] text-xs font-medium text-white placeholder-zinc-400 focus:outline-none focus:border-white transition-colors"
               />
             </div>
@@ -271,13 +271,13 @@ export const AuthModal: React.FC = () => {
           <div className="space-y-1">
             <label className="text-[11px] font-bold text-zinc-300 flex items-center gap-1.5">
               <Mail className="w-3.5 h-3.5 text-zinc-400" />
-              <span>Adres E-mail</span>
+              <span>{t.auth.emailLabel}</span>
             </label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="twoj@email.com"
+              placeholder={t.auth.emailPlaceholder}
               className="w-full py-2.5 px-3.5 rounded-xl bg-[#141414] border border-[#2B2B2B] text-xs font-medium text-white placeholder-zinc-400 focus:outline-none focus:border-white transition-colors"
               required
             />
@@ -287,15 +287,15 @@ export const AuthModal: React.FC = () => {
             <label className="text-[11px] font-bold text-zinc-300 flex items-center justify-between">
               <span className="flex items-center gap-1.5">
                 <Lock className="w-3.5 h-3.5 text-zinc-400" />
-                <span>Hasło / Kod Dostępu</span>
+                <span>Password</span>
               </span>
               {activeTab === 'login' && (
                 <button
                   type="button"
-                  onClick={() => showToast('Link do resetu hasła został wysłany na Twój e-mail!', 'info')}
+                  onClick={() => showToast('Password reset instructions sent to email', 'info')}
                   className="text-[10px] text-zinc-400 hover:text-white transition-colors"
                 >
-                  Zapomniałeś?
+                  Forgot?
                 </button>
               )}
             </label>
@@ -312,13 +312,13 @@ export const AuthModal: React.FC = () => {
             <div className="space-y-1">
               <label className="text-[11px] font-bold text-zinc-300 flex items-center gap-1.5">
                 <Ticket className="w-3.5 h-3.5 text-amber-500" />
-                <span>Kod Polecający (Opcjonalny)</span>
+                <span>{t.auth.refCodeLabel}</span>
               </label>
               <input
                 type="text"
                 value={referralCode}
                 onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
-                placeholder="np. REF123 (Daje +5 bonusowych AI)"
+                placeholder={t.auth.refCodePlaceholder}
                 className="w-full py-2.5 px-3.5 rounded-xl bg-[#141414] border border-[#2B2B2B] text-xs font-mono uppercase font-bold text-amber-400 placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
               />
             </div>
@@ -330,10 +330,10 @@ export const AuthModal: React.FC = () => {
             className="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-zinc-200 text-black font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg active:scale-98 disabled:opacity-50 mt-2"
           >
             {isSubmitting ? (
-              <span>Przetwarzanie...</span>
+              <span>Processing...</span>
             ) : (
               <>
-                <span>{activeTab === 'login' ? 'Zaloguj się do Studio' : 'Utwórz Konto i Zyskaj Dostęp'}</span>
+                <span>{activeTab === 'login' ? t.auth.loginBtn : t.auth.registerBtn}</span>
                 <ArrowRight className="w-4 h-4" />
               </>
             )}
@@ -342,7 +342,7 @@ export const AuthModal: React.FC = () => {
 
         <div className="mt-6 pt-4 border-t border-[#222222] text-center text-[11px] text-zinc-400 flex items-center justify-center gap-2">
           <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-          <span>Szyfrowane połączenie SSL 256-bit • Bezpieczna ochrona danych</span>
+          <span>256-Bit SSL Encrypted & GDPR Compliant</span>
         </div>
       </div>
     </div>

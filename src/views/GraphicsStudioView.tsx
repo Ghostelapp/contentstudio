@@ -172,13 +172,13 @@ export const GraphicsStudioView: React.FC = () => {
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-mono text-[11px] font-bold uppercase tracking-wider mb-2 border border-blue-200 dark:border-blue-900">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>AI GRAPHICS STUDIO // POSTS & STORIES</span>
+            <span>{t.graphics.badge}</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-zinc-900 dark:text-white uppercase tracking-tight font-display">
-            Generator Grafik i Banerów AI
+            {t.graphics.title}
           </h1>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 max-w-2xl">
-            Generuj profesjonalne oprawy wizualne do postów, relacji Stories, banerów reklamowych i okładek w pełnej rozdzielczości z dopasowanymi napisami!
+            {t.graphics.subtitle}
           </p>
         </div>
 
@@ -188,7 +188,7 @@ export const GraphicsStudioView: React.FC = () => {
             className="py-2.5 px-4 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 font-bold text-xs transition-colors flex items-center gap-2"
           >
             <Wand2 className="w-4 h-4 text-blue-500" />
-            <span>Generator Treści Tekstowych</span>
+            <span>{t.graphics.textGenBtn}</span>
           </button>
         </div>
       </div>
@@ -201,24 +201,24 @@ export const GraphicsStudioView: React.FC = () => {
             <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
               <span className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
                 <Sliders className="w-3.5 h-3.5 text-blue-600" />
-                Parametry Grafiki
+                {t.graphics.paramsTitle}
               </span>
               <span className="text-[10px] font-mono uppercase bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 px-2 py-0.5 rounded-md font-bold">
-                PRO ENGINE: FLUX AI
+                {t.graphics.engineBadge}
               </span>
             </div>
 
             {/* Prompt Input Area */}
             <div className="space-y-1.5">
               <label className="block text-xs font-bold text-zinc-800 dark:text-zinc-200 flex items-center justify-between">
-                <span>Pomysł / Opis Grafiki <span className="text-rose-500">*</span></span>
-                <span className="text-[10px] text-zinc-400">np. kawa nitro, zegarek luxury, tło biznesowe</span>
+                <span>{t.graphics.promptLabel} <span className="text-rose-500">{t.graphics.promptRequired}</span></span>
+                <span className="text-[10px] text-zinc-400">{t.graphics.promptHint}</span>
               </label>
               <textarea
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
                 rows={3}
-                placeholder="np. Nowoczesna szklanka kawy cold brew z pływającymi kostkami lodu na ciemnym, marmurowym blacie w złotym świetle..."
+                placeholder={t.graphics.promptPlaceholder}
                 className="w-full p-3 text-xs rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/80 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 leading-relaxed placeholder-zinc-400"
                 required
               />
@@ -227,7 +227,7 @@ export const GraphicsStudioView: React.FC = () => {
             {/* Platform & Format Preset */}
             <div className="space-y-1.5">
               <label className="block text-[11px] font-bold text-zinc-700 dark:text-zinc-300">
-                Format & Proporcje Obrazu
+                {t.graphics.formatLabel}
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {aspectRatios.map((ar) => (
@@ -251,7 +251,7 @@ export const GraphicsStudioView: React.FC = () => {
             {/* Visual Style Grid */}
             <div className="space-y-1.5">
               <label className="block text-[11px] font-bold text-zinc-700 dark:text-zinc-300">
-                Styl Artystyczny
+                {t.graphics.styleLabel}
               </label>
               <div className="grid grid-cols-2 gap-2">
                 {stylesList.map((st) => (
@@ -280,21 +280,21 @@ export const GraphicsStudioView: React.FC = () => {
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200 flex items-center gap-1.5">
                   <Type className="w-3.5 h-3.5 text-purple-500" />
-                  <span>Nakładka Tekstowa (Opcjonalna)</span>
+                  <span>{t.graphics.overlayTitle}</span>
                 </span>
-                <span className="text-[10px] text-zinc-400">Automatyczny layout</span>
+                <span className="text-[10px] text-zinc-400">{t.graphics.autoLayout}</span>
               </div>
 
               <div className="space-y-2">
                 <div>
                   <label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">
-                    Główny Nagłówek
+                    {t.graphics.headlineLabel}
                   </label>
                   <input
                     type="text"
                     value={overlayText}
                     onChange={(e) => setOverlayText(e.target.value)}
-                    placeholder="np. KICKSTART YOUR SUMMER ⚡️"
+                    placeholder={t.graphics.headlinePlaceholder}
                     className="w-full py-2 px-3 text-xs rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white"
                   />
                 </div>
@@ -302,26 +302,26 @@ export const GraphicsStudioView: React.FC = () => {
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">
-                      Podtytuł
+                      {t.graphics.subheadLabel}
                     </label>
                     <input
                       type="text"
                       value={subheadText}
                       onChange={(e) => setSubheadText(e.target.value)}
-                      placeholder="np. Rabat 20% dla pierwszych 50 osób"
+                      placeholder={t.graphics.subheadPlaceholder}
                       className="w-full py-2 px-3 text-xs rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white"
                     />
                   </div>
 
                   <div>
                     <label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">
-                      Nazwa Marki / Tag
+                      {t.graphics.brandLabel}
                     </label>
                     <input
                       type="text"
                       value={brandName}
                       onChange={(e) => setBrandName(e.target.value)}
-                      placeholder="np. @ApexBrand"
+                      placeholder={t.graphics.brandPlaceholder}
                       className="w-full py-2 px-3 text-xs rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white font-mono"
                     />
                   </div>
@@ -330,32 +330,32 @@ export const GraphicsStudioView: React.FC = () => {
                 <div className="grid grid-cols-2 gap-2 pt-1">
                   <div>
                     <label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">
-                      Pozycja Napisu
+                      {t.graphics.positionLabel}
                     </label>
                     <select
                       value={textPosition}
                       onChange={(e) => setTextPosition(e.target.value as any)}
                       className="w-full py-1.5 px-2 text-xs rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white"
                     >
-                      <option value="bottom">Dół Obrazu</option>
-                      <option value="center">Środek (Poster)</option>
-                      <option value="top">Góra Obrazu</option>
+                      <option value="bottom">{t.graphics.positions.bottom}</option>
+                      <option value="center">{t.graphics.positions.center}</option>
+                      <option value="top">{t.graphics.positions.top}</option>
                     </select>
                   </div>
 
                   <div>
                     <label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">
-                      Styl Banera
+                      {t.graphics.themeLabel}
                     </label>
                     <select
                       value={textTheme}
                       onChange={(e) => setTextTheme(e.target.value as any)}
                       className="w-full py-1.5 px-2 text-xs rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white"
                     >
-                      <option value="dark_glass">Ciemne Szkło (Glassmorphism)</option>
-                      <option value="light_glass">Jasne Szkło (Light Glass)</option>
-                      <option value="neon">Neonowy Akcent (#00FF41)</option>
-                      <option value="clean">Minimalistyczny Bez Tła</option>
+                      <option value="dark_glass">{t.graphics.themes.dark_glass}</option>
+                      <option value="light_glass">{t.graphics.themes.light_glass}</option>
+                      <option value="neon">{t.graphics.themes.neon}</option>
+                      <option value="clean">{t.graphics.themes.clean}</option>
                     </select>
                   </div>
                 </div>
@@ -367,8 +367,8 @@ export const GraphicsStudioView: React.FC = () => {
               <div className="flex items-center gap-2">
                 <Wand2 className="w-4 h-4 text-amber-500 shrink-0" />
                 <div>
-                  <div className="text-xs font-bold text-zinc-900 dark:text-white">Autokorekta Promptu przez Gemini</div>
-                  <div className="text-[10px] text-zinc-400">Przekształca twój gest w kinowy prompt 8K</div>
+                  <div className="text-xs font-bold text-zinc-900 dark:text-white">{t.graphics.autoEnhanceTitle}</div>
+                  <div className="text-[10px] text-zinc-400">{t.graphics.autoEnhanceSub}</div>
                 </div>
               </div>
               <input
@@ -388,12 +388,12 @@ export const GraphicsStudioView: React.FC = () => {
               {isGenerating ? (
                 <>
                   <RefreshCw className="w-4 h-4 animate-spin" />
-                  <span>Renderowanie Grafiki FLUX AI...</span>
+                  <span>{t.graphics.rendering}</span>
                 </>
               ) : (
                 <>
                   <Sparkles className="w-4 h-4 text-amber-300" />
-                  <span>Wygeneruj Grafikę AI</span>
+                  <span>{t.graphics.generateBtn}</span>
                 </>
               )}
             </button>
@@ -406,7 +406,7 @@ export const GraphicsStudioView: React.FC = () => {
             <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
               <span className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
                 <Eye className="w-4 h-4 text-blue-500" />
-                <span>Podgląd Płótna & Nakładki</span>
+                <span>{t.graphics.previewTitle}</span>
               </span>
 
               {selectedGraphic && (
@@ -414,14 +414,14 @@ export const GraphicsStudioView: React.FC = () => {
                   <button
                     onClick={() => handleCopyLink(selectedGraphic.imageUrl, selectedGraphic.id)}
                     className="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 transition-colors text-xs font-bold flex items-center gap-1.5"
-                    title="Kopiuj link"
+                    title={t.graphics.copyLink}
                   >
                     {copiedKey === selectedGraphic.id ? (
                       <Check className="w-3.5 h-3.5 text-emerald-500" />
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}
-                    <span className="hidden sm:inline">Kopiuj Link</span>
+                    <span className="hidden sm:inline">{t.graphics.copyLink}</span>
                   </button>
 
                   <button
@@ -429,7 +429,7 @@ export const GraphicsStudioView: React.FC = () => {
                     className="p-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white transition-colors text-xs font-bold flex items-center gap-1.5 shadow-xs"
                   >
                     <Download className="w-3.5 h-3.5" />
-                    <span>Pobierz PNG</span>
+                    <span>{t.graphics.downloadPng}</span>
                   </button>
                 </div>
               )}
@@ -445,10 +445,10 @@ export const GraphicsStudioView: React.FC = () => {
                   </div>
                   <div className="space-y-1">
                     <h4 className="text-sm font-bold text-white uppercase tracking-wider font-mono">
-                      GENEROWANIE OBRAZU KINOWEGO
+                      {t.graphics.generatingTitle}
                     </h4>
                     <p className="text-xs text-zinc-400 max-w-sm">
-                      Model FLUX AI renderuje oświetlenie, detale oraz teksturę w wysokiej rozdzielczości...
+                      {t.graphics.generatingSub}
                     </p>
                   </div>
                 </div>
@@ -520,10 +520,10 @@ export const GraphicsStudioView: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-white uppercase tracking-wider font-mono">
-                      BRAK WYBRANEJ GRAFIKI
+                      {t.graphics.noGraphicTitle}
                     </h4>
                     <p className="text-xs text-zinc-400 max-w-xs mt-1">
-                      Wpisz opis po lewej stronie i kliknij „Wygeneruj Grafikę AI”, aby rozpocząć tworzenie oprawy wizualnej!
+                      {t.graphics.noGraphicSub}
                     </p>
                   </div>
                 </div>
@@ -534,7 +534,7 @@ export const GraphicsStudioView: React.FC = () => {
             {selectedGraphic && (
               <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700/60 space-y-2">
                 <div className="flex items-center justify-between text-xs font-bold text-zinc-800 dark:text-zinc-200">
-                  <span>Rozwinięty Prompt AI (Kinowy):</span>
+                  <span>{t.graphics.enhancedPromptLabel}</span>
                   <span className="font-mono text-[10px] text-zinc-400">{selectedGraphic.style}</span>
                 </div>
                 <p className="text-xs text-zinc-600 dark:text-zinc-300 font-mono leading-relaxed bg-white dark:bg-zinc-900 p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 select-all">
@@ -550,7 +550,7 @@ export const GraphicsStudioView: React.FC = () => {
               <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
                 <span className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
                   <Layers className="w-4 h-4 text-purple-500" />
-                  <span>Twoje Wygenerowane Grafiki ({graphicsHistory.length})</span>
+                  <span>{t.graphics.historyTitle} ({graphicsHistory.length})</span>
                 </span>
               </div>
 

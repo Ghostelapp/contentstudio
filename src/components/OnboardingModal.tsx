@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 
 export const OnboardingModal: React.FC = () => {
-  const { isOnboardingOpen, closeOnboarding, completeOnboarding, language, setLanguage } = useApp();
+  const { isOnboardingOpen, closeOnboarding, completeOnboarding, language, setLanguage, t } = useApp();
   const [step, setStep] = useState(1);
 
   // Form states
@@ -35,12 +35,12 @@ export const OnboardingModal: React.FC = () => {
   if (!isOnboardingOpen) return null;
 
   const contentForOptions = [
-    { label: 'My Business', icon: Building2, desc: 'Promote products, services and local store' },
-    { label: 'Personal Brand', icon: UserCheck, desc: 'Thought leadership & creator authority' },
-    { label: 'Social Media', icon: Share2, desc: 'High-engagement posts, reels and hooks' },
-    { label: 'E-commerce', icon: ShoppingBag, desc: 'Product listings, ads and conversion copy' },
+    { label: 'My Business', icon: Building2, desc: 'Products, services & brand marketing' },
+    { label: 'Personal Brand', icon: UserCheck, desc: 'Creator, influencer & thought leadership' },
+    { label: 'Social Media', icon: Share2, desc: 'Daily viral reels, posts & audience growth' },
+    { label: 'E-commerce', icon: ShoppingBag, desc: 'Store promotions, catalog & ads' },
     { label: 'Agency', icon: Briefcase, desc: 'Managing multi-client social campaigns' },
-    { label: 'Blog & SEO', icon: BookOpen, desc: 'Long-form articles and search rankings' },
+    { label: 'Blog & SEO', icon: BookOpen, desc: 'Long-form articles & search ranking' },
   ];
 
   const platformsList = [
@@ -89,7 +89,9 @@ export const OnboardingModal: React.FC = () => {
               />
             ))}
           </div>
-          <span className="text-xs font-semibold text-zinc-400">Step {step} of 5</span>
+          <span className="text-xs font-semibold text-zinc-400">
+            {t.onboarding.stepOf.replace('{step}', String(step))}
+          </span>
         </div>
 
         {/* STEP 1: Welcome */}
@@ -99,16 +101,16 @@ export const OnboardingModal: React.FC = () => {
               <Sparkles className="w-8 h-8" />
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight">
-              Create better content in seconds.
+              {t.onboarding.welcomeTitle}
             </h2>
             <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-md mx-auto leading-relaxed">
-              Transform your marketing from "I don't know what to post today" into ready-to-publish posts, viral hooks, CTAs, hashtags, and 30-day editorial plans.
+              {t.onboarding.welcomeDesc}
             </p>
             <button
               onClick={() => setStep(2)}
               className="mt-6 w-full py-3 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-500/25 flex items-center justify-center gap-2 transition-all"
             >
-              <span>Get Started</span>
+              <span>{t.onboarding.getStarted}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -119,9 +121,9 @@ export const OnboardingModal: React.FC = () => {
           <div className="space-y-4">
             <div className="text-left">
               <h3 className="text-xl font-bold text-zinc-900 dark:text-white">
-                What do you create content for?
+                {t.onboarding.goalTitle}
               </h3>
-              <p className="text-xs text-zinc-400 mt-1">This helps Gemini tailor templates to your exact niche.</p>
+              <p className="text-xs text-zinc-400 mt-1">{t.onboarding.goalSub}</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pt-2">
@@ -155,13 +157,13 @@ export const OnboardingModal: React.FC = () => {
                 onClick={() => setStep(1)}
                 className="px-4 py-2.5 rounded-xl text-xs font-semibold text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
               >
-                Back
+                {t.onboarding.back}
               </button>
               <button
                 onClick={() => setStep(3)}
                 className="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 flex items-center justify-center gap-1.5 transition-all"
               >
-                <span>Continue</span>
+                <span>{t.onboarding.continue}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -173,9 +175,9 @@ export const OnboardingModal: React.FC = () => {
           <div className="space-y-4">
             <div className="text-left">
               <h3 className="text-xl font-bold text-zinc-900 dark:text-white">
-                Which platforms do you publish on?
+                {t.onboarding.platformTitle}
               </h3>
-              <p className="text-xs text-zinc-400 mt-1">Select all that apply (multi-select).</p>
+              <p className="text-xs text-zinc-400 mt-1">{t.onboarding.platformSub}</p>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
@@ -204,14 +206,14 @@ export const OnboardingModal: React.FC = () => {
                 onClick={() => setStep(2)}
                 className="px-4 py-2.5 rounded-xl text-xs font-semibold text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
               >
-                Back
+                {t.onboarding.back}
               </button>
               <button
                 onClick={() => setStep(4)}
                 disabled={selectedPlatforms.length === 0}
                 className="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 flex items-center justify-center gap-1.5 transition-all disabled:opacity-50"
               >
-                <span>Continue</span>
+                <span>{t.onboarding.continue}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -223,9 +225,9 @@ export const OnboardingModal: React.FC = () => {
           <div className="space-y-4">
             <div className="text-left">
               <h3 className="text-xl font-bold text-zinc-900 dark:text-white">
-                Select your preferred language
+                {t.onboarding.langTitle}
               </h3>
-              <p className="text-xs text-zinc-400 mt-1">You can always generate in other languages on any screen.</p>
+              <p className="text-xs text-zinc-400 mt-1">{t.onboarding.langSub}</p>
             </div>
 
             <div className="grid grid-cols-2 gap-3 pt-2">
@@ -271,13 +273,13 @@ export const OnboardingModal: React.FC = () => {
                 onClick={() => setStep(3)}
                 className="px-4 py-2.5 rounded-xl text-xs font-semibold text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
               >
-                Back
+                {t.onboarding.back}
               </button>
               <button
                 onClick={() => setStep(5)}
                 className="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 flex items-center justify-center gap-1.5 transition-all"
               >
-                <span>Continue</span>
+                <span>{t.onboarding.continue}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -292,49 +294,49 @@ export const OnboardingModal: React.FC = () => {
                 Optional
               </div>
               <h3 className="text-xl font-bold text-zinc-900 dark:text-white mt-1">
-                Create your first Brand Voice
+                {t.onboarding.brandTitle}
               </h3>
               <p className="text-xs text-zinc-400 mt-0.5">
-                Teach AI your brand identity or skip this step to jump directly to the dashboard.
+                {t.onboarding.brandSub}
               </p>
             </div>
 
             <div className="space-y-3 pt-1">
               <div>
                 <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-                  Brand or Project Name
+                  {t.onboarding.brandNameLabel}
                 </label>
                 <input
                   type="text"
                   value={brandName}
                   onChange={(e) => setBrandName(e.target.value)}
-                  placeholder="e.g. Apex Studio / My Clothing Line"
+                  placeholder={t.onboarding.brandNamePlaceholder}
                   className="w-full px-3.5 py-2 text-xs rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-                  Website URL
+                  {t.onboarding.websiteLabel}
                 </label>
                 <input
                   type="url"
                   value={websiteUrl}
                   onChange={(e) => setWebsiteUrl(e.target.value)}
-                  placeholder="https://yourbrand.com"
+                  placeholder={t.onboarding.websitePlaceholder}
                   className="w-full px-3.5 py-2 text-xs rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-                  Short Description
+                  {t.onboarding.descLabel}
                 </label>
                 <textarea
                   value={brandDescription}
                   onChange={(e) => setBrandDescription(e.target.value)}
                   rows={2}
-                  placeholder="What products or services do you offer, and who is your target audience?"
+                  placeholder={t.onboarding.descPlaceholder}
                   className="w-full px-3.5 py-2 text-xs rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
@@ -345,14 +347,14 @@ export const OnboardingModal: React.FC = () => {
                 onClick={handleFinish}
                 className="px-4 py-2.5 rounded-xl text-xs font-semibold text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
               >
-                Skip for now
+                {t.onboarding.skip}
               </button>
               <button
                 onClick={handleFinish}
                 className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 flex items-center justify-center gap-1.5 transition-all"
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Complete & Start Creating</span>
+                <span>{t.onboarding.finish}</span>
               </button>
             </div>
           </div>

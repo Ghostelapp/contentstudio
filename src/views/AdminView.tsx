@@ -42,7 +42,7 @@ import {
 import { AdminStats, PlanType, User } from '../types';
 
 export const AdminView: React.FC = () => {
-  const { token, showToast } = useApp();
+  const { token, showToast, t } = useApp();
 
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [users, setUsers] = useState<User[]>([]);
@@ -58,6 +58,8 @@ export const AdminView: React.FC = () => {
   const [lastRefreshedAt, setLastRefreshedAt] = useState<Date>(new Date());
   const [activeTab, setActiveTab] = useState<'overview' | 'telemetry' | 'feed' | 'users' | 'flags' | 'promotions' | 'ads' | 'broadcasts' | 'support'>('overview');
   const [searchQuery, setSearchQuery] = useState('');
+  const [planFilter, setPlanFilter] = useState<'all' | 'free' | 'pro_monthly' | 'pro_yearly'>('all');
+  const [roleFilter, setRoleFilter] = useState<'all' | 'admin' | 'user'>('all');
 
   // Admin Promotions State
   const [freeProConfig, setFreeProConfig] = useState<{ enabled: boolean; maxUsers: number; claimedCount: number }>({
@@ -205,6 +207,27 @@ export const AdminView: React.FC = () => {
       if (res.ok) {
         showToast(`User plan updated to ${plan.toUpperCase()}`, 'success');
         fetchAdminData(true);
+      }
+    } catch (err: any) {
+      showToast(err.message, 'error');
+    }
+  };
+
+  const handleDeleteUser = async (userId: string, userEmail: string) => {
+    if (!window.confirm(t.admin.deleteUserConfirm.replace('{email}', userEmail))) {
+      return;
+    }
+    try {
+      const res = await fetch(`/api/v1/admin/users/${userId}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.ok) {
+        showToast(`Konto ${userEmail} zostało usunięte`, 'success');
+        fetchAdminData(true);
+      } else {
+        const data = await res.json();
+        showToast(data.error || 'Nie udało się usunąć konta', 'error');
       }
     } catch (err: any) {
       showToast(err.message, 'error');
@@ -399,6 +422,8 @@ export const AdminView: React.FC = () => {
   };
 
   const filteredUsers = users.filter((u) => {
+    if (roleFilter !== 'all' && u.role !== roleFilter) return false;
+    if (planFilter !== 'all' && u.plan !== planFilter) return false;
     if (!searchQuery) return true;
     const q = searchQuery.toLowerCase();
     return (
@@ -627,7 +652,7 @@ export const AdminView: React.FC = () => {
           }`}
         >
           <BarChart3 className="w-4 h-4" />
-          <span>Real-Time Analytics & Breakdown</span>
+          <span>{t.admin.tabs.overview}</span>
         </button>
 
         <button
@@ -639,7 +664,7 @@ export const AdminView: React.FC = () => {
           }`}
         >
           <Gift className="w-4 h-4 text-amber-500" />
-          <span>Promocje & Losowania</span>
+          <span>{t.admin.tabs.promotions}</span>
         </button>
 
         <button
@@ -651,7 +676,7 @@ export const AdminView: React.FC = () => {
           }`}
         >
           <Monitor className="w-4 h-4 text-blue-500" />
-          <span>Reklamy AdSense & Banery</span>
+          <span>{t.admin.tabs.ads}</span>
         </button>
 
         <button
@@ -663,7 +688,7 @@ export const AdminView: React.FC = () => {
           }`}
         >
           <Megaphone className="w-4 h-4 text-purple-500" />
-          <span>Komunikaty Admina</span>
+          <span>{t.admin.tabs.broadcasts}</span>
         </button>
 
         <button
@@ -675,7 +700,7 @@ export const AdminView: React.FC = () => {
           }`}
         >
           <LifeBuoy className="w-4 h-4 text-emerald-500" />
-          <span>Support Helpdesk ({adminSupportTickets.filter((t: any) => t.status === 'open').length})</span>
+          <span>{t.admin.tabs.support} ({adminSupportTickets.filter((t: any) => t.status === 'open').length})</span>
         </button>
 
         <button
@@ -687,7 +712,7 @@ export const AdminView: React.FC = () => {
           }`}
         >
           <Radio className="w-4 h-4 text-emerald-500" />
-          <span>Live Activity Feed ({stats?.liveActivityFeed?.length || 0})</span>
+          <span>{t.admin.tabs.feed} ({stats?.liveActivityFeed?.length || 0})</span>
         </button>
 
         <button
@@ -699,7 +724,7 @@ export const AdminView: React.FC = () => {
           }`}
         >
           <Users className="w-4 h-4" />
-          <span>Users & Subscription Overrides ({users.length})</span>
+          <span>{t.admin.tabs.users} ({users.length})</span>
         </button>
 
         <button
@@ -711,7 +736,7 @@ export const AdminView: React.FC = () => {
           }`}
         >
           <Sliders className="w-4 h-4" />
-          <span>Feature Flags & International Gateways</span>
+          <span>{t.admin.tabs.flags}</span>
         </button>
       </div>
 
@@ -930,91 +955,135 @@ export const AdminView: React.FC = () => {
         </div>
       )}
 
-      {/* TAB 3: User Accounts & Plan Overrides */}
+      {/* TAB 3: User Accounts & Plan Overrides & Filtering */}
       {activeTab === 'users' && (
         <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                 <Users className="w-4 h-4 text-blue-600" />
-                <span>User Accounts & Quota Controls</span>
+                <span>Zarządzanie Kontami i Filtracja Użytkowników</span>
               </h2>
               <p className="text-xs text-zinc-400">
-                Manage registered user accounts, view monthly generation quotas, and override plans.
+                Filtruj, szukaj, zmieniaj plany subskrypcji oraz zarządzaj kontami użytkowników. Znaleziono: <strong className="text-zinc-900 dark:text-white">{filteredUsers.length}</strong> z {users.length} kont.
               </p>
             </div>
 
-            <input
-              type="text"
-              placeholder="Search users..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="px-3 py-1.5 text-xs rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-60"
-            />
+            <div className="flex flex-wrap items-center gap-2">
+              {/* Filter by Plan */}
+              <select
+                value={planFilter}
+                onChange={(e) => setPlanFilter(e.target.value as any)}
+                className="px-3 py-1.5 text-xs rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium"
+              >
+                <option value="all">Wszystkie Plany</option>
+                <option value="free">Plan Free</option>
+                <option value="pro_monthly">Plan Pro Miesięczny</option>
+                <option value="pro_yearly">Plan Pro Roczny</option>
+              </select>
+
+              {/* Filter by Role */}
+              <select
+                value={roleFilter}
+                onChange={(e) => setRoleFilter(e.target.value as any)}
+                className="px-3 py-1.5 text-xs rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium"
+              >
+                <option value="all">Wszystkie Role</option>
+                <option value="user">Użytkownik (User)</option>
+                <option value="admin">Administrator (Admin)</option>
+              </select>
+
+              {/* Text Search */}
+              <input
+                type="text"
+                placeholder="Szukaj (imię, email)..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="px-3 py-1.5 text-xs rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-48"
+              />
+            </div>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-zinc-200 dark:border-zinc-800 text-zinc-400 text-[11px] uppercase tracking-wider font-bold">
-                  <th className="pb-3">User</th>
+                  <th className="pb-3">Użytkownik</th>
                   <th className="pb-3">Email</th>
-                  <th className="pb-3">Role</th>
-                  <th className="pb-3">Usage (This Month)</th>
-                  <th className="pb-3">Current Plan</th>
-                  <th className="pb-3">Override Plan</th>
+                  <th className="pb-3">Rola</th>
+                  <th className="pb-3">Zużycie (Ten Miesiąc)</th>
+                  <th className="pb-3">Obecny Plan</th>
+                  <th className="pb-3">Zmień Plan</th>
+                  <th className="pb-3 text-right">Akcje</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
-                {filteredUsers.map((u) => (
-                  <tr key={u.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition-colors">
-                    <td className="py-3 font-semibold text-zinc-900 dark:text-white flex items-center gap-2">
-                      <img
-                        src={u.avatarUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100'}
-                        alt=""
-                        className="w-7 h-7 rounded-full object-cover border border-zinc-200 dark:border-zinc-700"
-                      />
-                      <span>{u.name}</span>
-                    </td>
-                    <td className="py-3 text-zinc-500 dark:text-zinc-400 font-mono text-[11px]">{u.email}</td>
-                    <td className="py-3">
-                      <span
-                        className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
-                          u.role === 'admin'
-                            ? 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300'
-                            : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'
-                        }`}
-                      >
-                        {u.role}
-                      </span>
-                    </td>
-                    <td className="py-3 font-mono text-zinc-700 dark:text-zinc-300">
-                      <strong>{(u as any).usedGenerationsThisMonth || 0}</strong> gens ({ (u as any).totalGenerations || 0 } all-time)
-                    </td>
-                    <td className="py-3">
-                      <span
-                        className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
-                          u.plan === 'free'
-                            ? 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300'
-                            : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300'
-                        }`}
-                      >
-                        {u.plan}
-                      </span>
-                    </td>
-                    <td className="py-3">
-                      <select
-                        value={u.plan}
-                        onChange={(e) => handleUpdateUserPlan(u.id, e.target.value as PlanType)}
-                        className="text-xs px-2.5 py-1 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium"
-                      >
-                        <option value="free">Free Starter (10 gens)</option>
-                        <option value="pro_monthly">Pro Monthly ($19/mo - 150 gens)</option>
-                        <option value="pro_yearly">Pro Yearly ($190/yr - Unlimited)</option>
-                      </select>
+                {filteredUsers.length > 0 ? (
+                  filteredUsers.map((u) => (
+                    <tr key={u.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition-colors">
+                      <td className="py-3 font-semibold text-zinc-900 dark:text-white flex items-center gap-2">
+                        <img
+                          src={u.avatarUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100'}
+                          alt=""
+                          className="w-7 h-7 rounded-full object-cover border border-zinc-200 dark:border-zinc-700"
+                        />
+                        <span>{u.name}</span>
+                      </td>
+                      <td className="py-3 text-zinc-500 dark:text-zinc-400 font-mono text-[11px]">{u.email}</td>
+                      <td className="py-3">
+                        <span
+                          className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
+                            u.role === 'admin'
+                              ? 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300'
+                              : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'
+                          }`}
+                        >
+                          {u.role}
+                        </span>
+                      </td>
+                      <td className="py-3 font-mono text-zinc-700 dark:text-zinc-300">
+                        <strong>{(u as any).usedGenerationsThisMonth || 0}</strong> gens ({ (u as any).totalGenerations || 0 } Łącznie)
+                      </td>
+                      <td className="py-3">
+                        <span
+                          className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
+                            u.plan === 'free'
+                              ? 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300'
+                              : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300'
+                          }`}
+                        >
+                          {u.plan}
+                        </span>
+                      </td>
+                      <td className="py-3">
+                        <select
+                          value={u.plan}
+                          onChange={(e) => handleUpdateUserPlan(u.id, e.target.value as PlanType)}
+                          className="text-xs px-2.5 py-1 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium"
+                        >
+                          <option value="free">Free Starter (10 gens)</option>
+                          <option value="pro_monthly">Pro Monthly ($19/mo)</option>
+                          <option value="pro_yearly">Pro Yearly ($190/yr)</option>
+                        </select>
+                      </td>
+                      <td className="py-3 text-right">
+                        <button
+                          onClick={() => handleDeleteUser(u.id, u.email)}
+                          className="p-1.5 text-zinc-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 rounded-lg transition-colors"
+                          title="Usuń konto"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan={7} className="py-8 text-center text-xs text-zinc-400">
+                      Brak kont spełniających kryteria filtracji.
                     </td>
                   </tr>
-                ))}
+                )}
               </tbody>
             </table>
           </div>
