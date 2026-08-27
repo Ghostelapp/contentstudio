@@ -19,7 +19,44 @@ import {
   Ticket,
   Send,
   CheckCircle2,
+  RotateCw,
 } from 'lucide-react';
+
+const CONTENT_ANGLES: Record<string, string[]> = {
+  pl: [
+    '3 błędy, które ludzie popełniają podczas próby rozwiązania [problemu] — i 1 nieintuicyjny sposób, który naprawdę działa.',
+    'Dlaczego 90% osób ponosi porażkę w [dziedzinie] (i jak znaleźć się w pozostałych 10% w 30 dni).',
+    'Co zrobił(a)bym dzisiaj, gdybym musiał(a) zacząć od zera z [temat] bez budżetu.',
+    'Niewygodna prawda o [temat], o której eksperci rzadko mówią głośno.',
+    '1 prosta zmiana nawyku, która zaoszczędziła mi 10+ godzin tygodniowo na [czynność].',
+    'Przestań robić [częsty błąd]. Zamiast tego wypróbuj tę sprawdzoną metodę w 3 krokach.',
+    'Oto bezpłatny framework, który stosuję do osiągania [celu] każdego dnia.',
+    '5 niedocenianych narzędzi w [dziedzinie], które podwoją Twoje rezultaty w tym miesiącu.',
+    'Jak przeszedłem od [stan początkowy] do [cel] bez [częsty problem/wymówka].',
+    'Pytanie, które każdy [rola/klient] powinien sobie zadać przed inwestycją w [temat].',
+  ],
+  en: [
+    '3 mistakes people make when trying to solve [problem] — and the 1 counter-intuitive fix that actually works.',
+    'Why 90% of people fail at [skill/field] (and how to be in the 10% who succeed in 30 days).',
+    'What I would do if I had to start over from scratch in [topic] with $0 budget.',
+    'The uncomfortable truth about [industry/topic] that experts rarely talk about out loud.',
+    '1 simple habit shift that saved me 10+ hours a week on [task].',
+    'Stop doing [common mistake]. Try this proven 3-step system instead.',
+    'Here is the exact framework I use to achieve [goal] every single day.',
+    '5 underrated tools & strategies for [topic] that will double your results.',
+    'How I went from [starting state] to [goal] without [common pain point].',
+    'The #1 question every [role/client] must ask before investing in [topic].',
+  ],
+  de: [
+    '3 Fehler, die Menschen beim Lösen von [Problem] machen – und die 1 Gegenmaßnahme, die wirklich funktioniert.',
+    'Warum 90% der Menschen bei [Thema] scheitern (und wie Sie in 30 Tagen zu den 10% gehören).',
+    'Was ich tun würde, wenn ich bei [Thema] noch einmal bei Null anfangen müsste.',
+    'Die unbequeme Wahrheit über [Thema], über die Experten selten sprechen.',
+    '1 einfache Gewohnheit, die mir wöchentlich 10+ Stunden bei [Aufgabe] spart.',
+    'Hören Sie auf, [häufiger Fehler] zu machen. Versuchen Sie stattdessen dieses 3-Schritte-System.',
+    'Hier ist das genaue Framework, das ich verwende, um [Ziel] täglich zu erreichen.',
+  ],
+};
 
 export const DashboardView: React.FC = () => {
   const {
@@ -37,6 +74,7 @@ export const DashboardView: React.FC = () => {
     showToast,
     refreshUserData,
     token,
+    language,
     t,
   } = useApp();
 
@@ -48,6 +86,19 @@ export const DashboardView: React.FC = () => {
   const [airdropCodeInput, setAirdropCodeInput] = useState('');
   const [isClaimingPro, setIsClaimingPro] = useState(false);
   const [isEnteringLottery, setIsEnteringLottery] = useState<string | null>(null);
+
+  // Daily Content Angle state
+  const angles = CONTENT_ANGLES[language] || CONTENT_ANGLES.en;
+  const [angleIndex, setAngleIndex] = useState(0);
+  const [isRefreshingAngle, setIsRefreshingAngle] = useState(false);
+
+  const handleRefreshAngle = () => {
+    setIsRefreshingAngle(true);
+    setTimeout(() => {
+      setAngleIndex((prev) => (prev + 1) % angles.length);
+      setIsRefreshingAngle(false);
+    }, 200);
+  };
 
   const fetchPromotions = async () => {
     try {
@@ -219,29 +270,44 @@ export const DashboardView: React.FC = () => {
 
       {/* Idea of the Day Card */}
       <div className="p-5 rounded-2xl border border-amber-200 dark:border-amber-900/50 bg-amber-50/50 dark:bg-amber-950/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-start gap-3.5">
+        <div className="flex items-start gap-3.5 flex-1 min-w-0">
           <div className="p-2.5 rounded-xl bg-amber-500 text-white shrink-0 mt-0.5">
             <Lightbulb className="w-5 h-5" />
           </div>
-          <div>
-            <div className="text-xs font-bold text-amber-900 dark:text-amber-200 uppercase tracking-wider">
-              {t.dashboard.ideaOfTheDay}
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold text-amber-900 dark:text-amber-200 uppercase tracking-wider">
+                {t.dashboard.ideaOfTheDay}
+              </span>
+              <span className="text-[10px] font-mono text-amber-700/70 dark:text-amber-400/70">
+                ({(angleIndex % angles.length) + 1}/{angles.length})
+              </span>
             </div>
-            <p className="text-sm text-zinc-800 dark:text-zinc-200 font-medium mt-0.5">
-              {t.dashboard.ideaOfTheDayQuote}
+            <p className={`text-sm text-zinc-800 dark:text-zinc-200 font-medium mt-1 transition-opacity duration-200 ${isRefreshingAngle ? 'opacity-30' : 'opacity-100'}`}>
+              "{angles[angleIndex % angles.length]}"
             </p>
           </div>
         </div>
-        <button
-          onClick={() => {
-            setSelectedTemplateSlug('linkedin-post');
-            setActiveTab('create');
-          }}
-          className="shrink-0 text-xs font-bold text-amber-800 dark:text-amber-300 hover:text-amber-950 dark:hover:text-white flex items-center gap-1 transition-colors px-3 py-1.5 rounded-lg hover:bg-amber-100 dark:hover:bg-amber-900/40"
-        >
-          <span>{t.dashboard.useThisAngle}</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </button>
+        <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+          <button
+            onClick={handleRefreshAngle}
+            title="Odśwież kąt / Refresh angle"
+            className="p-2 rounded-xl bg-amber-100/70 hover:bg-amber-200/80 dark:bg-amber-900/40 dark:hover:bg-amber-800/60 text-amber-900 dark:text-amber-200 transition-all active:scale-95 flex items-center gap-1.5 text-xs font-bold"
+          >
+            <RotateCw className={`w-3.5 h-3.5 transition-transform duration-300 ${isRefreshingAngle ? 'rotate-180' : ''}`} />
+            <span>Odśwież 🎲</span>
+          </button>
+          <button
+            onClick={() => {
+              setSelectedTemplateSlug('linkedin-post');
+              setActiveTab('create');
+            }}
+            className="py-2 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-sm hover:shadow-md active:scale-98 transition-all flex items-center gap-1.5"
+          >
+            <span>{t.dashboard.useThisAngle}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
 
       {/* Promocje, Kampania 50 Konto PRO & Losowania */}
