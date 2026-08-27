@@ -1,0 +1,6 @@
+{
+  "name": "AI Content Studio",
+  "description": "Enterprise-ready AI content marketing SaaS platform for generating posts, scripts, calendars, brand voices, and omnichannel campaigns with Gemini AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
