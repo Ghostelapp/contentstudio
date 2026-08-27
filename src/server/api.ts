@@ -26,8 +26,8 @@ import {
 
 export const apiRouter = express.Router();
 
-// Helper to resolve current user from header (or default to demo user for friction-free experience)
-function resolveUser(req: Request): User {
+// Helper to resolve current user from header (returns null if unauthenticated)
+function resolveUser(req: Request): User | null {
   const authHeader = req.headers.authorization;
   const userIdHeader = req.headers['x-user-id'] as string;
 
@@ -38,14 +38,23 @@ function resolveUser(req: Request): User {
 
   if (authHeader && authHeader.startsWith('Bearer ')) {
     const token = authHeader.replace('Bearer ', '').trim();
-    // Support email as token or user id
-    const u = db.getUserById(token) || db.getUserByEmail(token);
-    if (u) return u;
+    if (token && token !== 'null' && token !== 'undefined' && token.length > 0) {
+      const u = db.getUserById(token) || db.getUserByEmail(token);
+      if (u) return u;
+    }
   }
 
-  // Default fallback user (Patryk Solo)
-  const defaultUser = db.getUserByEmail('patryk.solo@gmail.com') || db.raw.users[0];
-  return defaultUser;
+  return null;
+}
+
+// Helper to enforce user authentication for protected routes
+function requireUser(req: Request, res: Response): User | null {
+  const user = resolveUser(req);
+  if (!user) {
+    res.status(401).json({ error: 'Niezalogowany użytkownik. Zaloguj się, aby kontynuować.' });
+    return null;
+  }
+  return user;
 }
 
 // ----------------------------------------------------
@@ -278,6 +287,9 @@ apiRouter.post('/auth/register', async (req: Request, res: Response) => {
 
 apiRouter.get('/auth/me', (req: Request, res: Response) => {
   const user = resolveUser(req);
+  if (!user) {
+    return res.status(401).json({ error: 'Niezalogowany użytkownik' });
+  }
   const entitlements = getPlanEntitlements(user.plan);
   const usedThisMonth = db.getMonthlyGenerationsCount(user.id);
   const bonusGenerations = db.getBonusGenerations(user.id);
@@ -296,7 +308,8 @@ apiRouter.get('/auth/me', (req: Request, res: Response) => {
 });
 
 apiRouter.put('/auth/me', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { name, avatarUrl, preferences, onboardingCompleted } = req.body;
 
   const updated = await db.updateUser(user.id, {
@@ -313,7 +326,8 @@ apiRouter.put('/auth/me', async (req: Request, res: Response) => {
 // AI GENERATION & REWRITE
 // ----------------------------------------------------
 apiRouter.post('/generate', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const {
     topic,
     platform = 'instagram',
@@ -487,13 +501,15 @@ apiRouter.post('/generate', async (req: Request, res: Response) => {
 // AI GRAPHICS & IMAGE GENERATION
 // ----------------------------------------------------
 apiRouter.get('/graphics', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const graphics = db.getGraphicsByUser(user.id);
   return res.json({ graphics });
 });
 
 apiRouter.post('/generate-image', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const {
     prompt,
     aspectRatio = '1:1',
@@ -674,7 +690,8 @@ Zwróć odpowiedź w formacie JSON:
 });
 
 apiRouter.post('/generate/rewrite', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { text, action = 'Improve', tone, targetLanguage } = req.body;
 
   if (!text || text.trim().length === 0) {
@@ -704,7 +721,8 @@ apiRouter.post('/generate/ideas', async (req: Request, res: Response) => {
 });
 
 apiRouter.post('/generate/:id/action', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { id } = req.params;
   const { action, tone, targetLanguage } = req.body;
 
@@ -762,13 +780,15 @@ apiRouter.get('/templates/:slug', (req: Request, res: Response) => {
 // BRAND VOICE & SSRF URL ANALYSIS
 // ----------------------------------------------------
 apiRouter.get('/brands', (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const brands = db.getBrands(user.id);
   return res.json({ brands });
 });
 
 apiRouter.post('/brands', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const entitlements = getPlanEntitlements(user.plan);
   const existingCount = db.getBrands(user.id).length;
 
@@ -827,7 +847,8 @@ apiRouter.post('/brands', async (req: Request, res: Response) => {
 });
 
 apiRouter.put('/brands/:id', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { id } = req.params;
 
   const brand = await db.transaction((d) => {
@@ -842,7 +863,8 @@ apiRouter.put('/brands/:id', async (req: Request, res: Response) => {
 });
 
 apiRouter.delete('/brands/:id', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { id } = req.params;
 
   const deleted = await db.transaction((d) => {
@@ -885,13 +907,15 @@ apiRouter.post('/brands/analyze-url', async (req: Request, res: Response) => {
 // PROJECTS
 // ----------------------------------------------------
 apiRouter.get('/projects', (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const projects = db.getProjects(user.id);
   return res.json({ projects });
 });
 
 apiRouter.post('/projects', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { name, description, brandId, colorTag = '#3b82f6' } = req.body;
 
   if (!name || name.trim().length === 0) {
@@ -920,7 +944,8 @@ apiRouter.post('/projects', async (req: Request, res: Response) => {
 });
 
 apiRouter.put('/projects/:id', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { id } = req.params;
 
   const project = await db.transaction((d) => {
@@ -935,7 +960,8 @@ apiRouter.put('/projects/:id', async (req: Request, res: Response) => {
 });
 
 apiRouter.delete('/projects/:id', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { id } = req.params;
 
   const deleted = await db.transaction((d) => {
@@ -957,7 +983,8 @@ apiRouter.delete('/projects/:id', async (req: Request, res: Response) => {
 // HISTORY & FAVORITES
 // ----------------------------------------------------
 apiRouter.get('/history', (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { platform, brandId, projectId, isFavorite, search } = req.query;
 
   const generations = db.getGenerations(user.id, {
@@ -972,14 +999,16 @@ apiRouter.get('/history', (req: Request, res: Response) => {
 });
 
 apiRouter.get('/history/:id', (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const gen = db.raw.generations.find((g) => g.id === req.params.id && g.userId === user.id);
   if (!gen) return res.status(404).json({ error: 'Generation not found' });
   return res.json({ generation: gen });
 });
 
 apiRouter.put('/history/:id/favorite', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { id } = req.params;
 
   const updated = await db.transaction((d) => {
@@ -995,7 +1024,8 @@ apiRouter.put('/history/:id/favorite', async (req: Request, res: Response) => {
 });
 
 apiRouter.delete('/history/:id', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { id } = req.params;
 
   const deleted = await db.transaction((d) => {
@@ -1013,13 +1043,15 @@ apiRouter.delete('/history/:id', async (req: Request, res: Response) => {
 // 30-DAY CONTENT PLANNER
 // ----------------------------------------------------
 apiRouter.get('/planner', (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const plan = db.raw.contentPlans.find((cp) => cp.userId === user.id);
   return res.json({ plan: plan || null });
 });
 
 apiRouter.post('/planner/generate', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const entitlements = getPlanEntitlements(user.plan);
 
   if (!entitlements.hasContentPlanner && user.plan === 'free') {
@@ -1072,7 +1104,8 @@ apiRouter.post('/planner/generate', async (req: Request, res: Response) => {
 });
 
 apiRouter.put('/planner/items/:itemId', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { itemId } = req.params;
   const { status, topic, hook, notes } = req.body;
 
@@ -1098,7 +1131,8 @@ apiRouter.put('/planner/items/:itemId', async (req: Request, res: Response) => {
 // AI CHAT (Gemini Multi-Turn Chatbot)
 // ----------------------------------------------------
 apiRouter.get('/chat/sessions', (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const sessions = db.raw.chats
     .filter((c) => c.userId === user.id)
     .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
@@ -1106,7 +1140,8 @@ apiRouter.get('/chat/sessions', (req: Request, res: Response) => {
 });
 
 apiRouter.post('/chat/sessions', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const {
     title = 'New Strategy Chat',
     brandId,
@@ -1159,14 +1194,16 @@ apiRouter.post('/chat/sessions', async (req: Request, res: Response) => {
 });
 
 apiRouter.get('/chat/sessions/:id', (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const session = db.raw.chats.find((c) => c.id === req.params.id && c.userId === user.id);
   if (!session) return res.status(404).json({ error: 'Chat session not found' });
   return res.json({ session });
 });
 
 apiRouter.put('/chat/sessions/:id', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { id } = req.params;
   const { title, role, model, brandId } = req.body;
 
@@ -1186,7 +1223,8 @@ apiRouter.put('/chat/sessions/:id', async (req: Request, res: Response) => {
 });
 
 apiRouter.post('/chat/sessions/:id/messages', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { id } = req.params;
   const { message, brandId, role, model, customSystemInstruction } = req.body;
 
@@ -1268,7 +1306,8 @@ apiRouter.post('/chat/sessions/:id/messages', async (req: Request, res: Response
 
 // Direct stateless/custom multi-turn chat endpoint
 apiRouter.post('/chat', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const {
     message,
     history = [],
@@ -1337,7 +1376,8 @@ apiRouter.post('/chat', async (req: Request, res: Response) => {
 });
 
 apiRouter.delete('/chat/sessions/:id', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { id } = req.params;
 
   const deleted = await db.transaction((d) => {
@@ -1355,7 +1395,8 @@ apiRouter.delete('/chat/sessions/:id', async (req: Request, res: Response) => {
 // SUBSCRIPTIONS, BILLING & PAYWALL
 // ----------------------------------------------------
 apiRouter.get('/subscriptions/status', (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const entitlements = getPlanEntitlements(user.plan);
   const planConfig = PLAN_CONFIGS[user.plan];
   const usedThisMonth = db.getMonthlyGenerationsCount(user.id);
@@ -1380,7 +1421,8 @@ apiRouter.get('/subscriptions/status', (req: Request, res: Response) => {
 });
 
 apiRouter.post('/subscriptions/simulate-upgrade', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { plan = 'pro_monthly', provider = 'sandbox' } = req.body;
 
   if (!['free', 'pro_monthly', 'pro_yearly'].includes(plan)) {
@@ -1420,7 +1462,8 @@ apiRouter.post('/subscriptions/simulate-upgrade', async (req: Request, res: Resp
 });
 
 apiRouter.post('/subscriptions/restore', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   // Simulates App Store / Google Play / Web purchase restoration
   const entitlements = getPlanEntitlements(user.plan);
   return res.json({
@@ -1433,7 +1476,8 @@ apiRouter.post('/subscriptions/restore', async (req: Request, res: Response) => 
 });
 
 apiRouter.post('/subscriptions/cancel', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const updated = await db.updateUser(user.id, {
     subscriptionWillRenew: false,
   });
@@ -1449,7 +1493,8 @@ apiRouter.get('/stripe/config', (req: Request, res: Response) => {
 });
 
 apiRouter.post('/stripe/create-checkout-session', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { plan = 'pro_monthly' } = req.body;
 
   try {
@@ -1494,7 +1539,8 @@ apiRouter.post('/stripe/create-checkout-session', async (req: Request, res: Resp
 });
 
 apiRouter.post('/stripe/create-portal-session', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const stripe = getStripe();
 
   if (!stripe || !isStripeConfigured()) {
@@ -1541,7 +1587,8 @@ apiRouter.post('/stripe/webhook', async (req: Request, res: Response) => {
 // REFERRALS & NOTIFICATIONS
 // ----------------------------------------------------
 apiRouter.get('/referrals', (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const redemptions = db.raw.referralRedemptions.filter((r) => r.referrerId === user.id);
   const totalBonus = redemptions.reduce((sum, r) => sum + r.bonusGenerations, 0);
 
@@ -1555,14 +1602,16 @@ apiRouter.get('/referrals', (req: Request, res: Response) => {
 });
 
 apiRouter.get('/notifications', (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const list = db.raw.notifications.filter((n) => n.userId === user.id).sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   const unreadCount = list.filter((n) => !n.read).length;
   return res.json({ notifications: list, unreadCount });
 });
 
 apiRouter.put('/notifications/:id/read', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   await db.transaction((d) => {
     const n = d.notifications.find((notif) => notif.id === req.params.id && notif.userId === user.id);
     if (n) n.read = true;
@@ -1571,7 +1620,8 @@ apiRouter.put('/notifications/:id/read', async (req: Request, res: Response) => 
 });
 
 apiRouter.put('/notifications/read-all', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   await db.transaction((d) => {
     d.notifications.filter((n) => n.userId === user.id).forEach((n) => (n.read = true));
   });
@@ -1582,7 +1632,8 @@ apiRouter.put('/notifications/read-all', async (req: Request, res: Response) => 
 // EXPORT & ACCOUNT MANAGEMENT
 // ----------------------------------------------------
 apiRouter.get('/export/json', (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const data = {
     user,
     brands: db.getBrands(user.id),
@@ -1599,7 +1650,8 @@ apiRouter.get('/export/json', (req: Request, res: Response) => {
 });
 
 apiRouter.get('/export/markdown', (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const generations = db.getGenerations(user.id);
 
   let md = `# AI Content Studio Export\n**User:** ${user.name} (${user.email})\n**Date:** ${new Date().toLocaleDateString()}\n\n---\n\n`;
@@ -1620,7 +1672,8 @@ apiRouter.get('/export/markdown', (req: Request, res: Response) => {
 });
 
 apiRouter.delete('/account', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
 
   // Record GDPR compliance audit log before deleting
   await db.transaction((d) => {
@@ -1886,8 +1939,8 @@ apiRouter.get('/promotions/active', (req: Request, res: Response) => {
 
   const activeLotteries = (db.raw.lotteries || []).map((l) => ({
     ...l,
-    hasEntered: l.entries.some((e) => e.userId === user.id),
-    hasWon: l.winners.some((w) => w.userId === user.id),
+    hasEntered: user ? l.entries.some((e) => e.userId === user.id) : false,
+    hasWon: user ? l.winners.some((w) => w.userId === user.id) : false,
   }));
 
   const activeAirdrops = (db.raw.airdrops || [])
@@ -1900,14 +1953,14 @@ apiRouter.get('/promotions/active', (req: Request, res: Response) => {
       type: a.type,
       value: a.value,
       expiresAt: a.expiresAt,
-      hasRedeemed: a.redeemedUserIds.includes(user.id),
+      hasRedeemed: user ? a.redeemedUserIds.includes(user.id) : false,
     }));
 
   return res.json({
     freeProCampaign: campaign
       ? {
           ...campaign,
-          hasClaimed: campaign.claimedUserIds?.includes(user.id) || false,
+          hasClaimed: user ? (campaign.claimedUserIds?.includes(user.id) || false) : false,
           remainingSpots: Math.max(0, campaign.limit - campaign.claimedCount),
         }
       : null,
@@ -1917,7 +1970,8 @@ apiRouter.get('/promotions/active', (req: Request, res: Response) => {
 });
 
 apiRouter.post('/promotions/free-pro/claim', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
 
   const result = await db.transaction((d) => {
     const campaign = d.freeProCampaign;
@@ -1956,7 +2010,8 @@ apiRouter.post('/promotions/free-pro/claim', async (req: Request, res: Response)
 });
 
 apiRouter.post('/promotions/lotteries/:id/enter', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { id } = req.params;
 
   const result = await db.transaction((d) => {
@@ -1980,7 +2035,8 @@ apiRouter.post('/promotions/lotteries/:id/enter', async (req: Request, res: Resp
 });
 
 apiRouter.post('/promotions/airdrops/redeem', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { code } = req.body;
   if (!code) return res.status(400).json({ error: 'Podaj kod zrzutu' });
 
@@ -2062,7 +2118,7 @@ apiRouter.get('/ads/settings', (req: Request, res: Response) => {
   const user = resolveUser(req);
   const settings = db.raw.adsSettings;
 
-  if (!settings || !settings.enabled) {
+  if (!user || !settings || !settings.enabled) {
     return res.json({ enabled: false, placements: {} });
   }
 
@@ -2157,6 +2213,7 @@ apiRouter.delete('/admin/broadcasts/:id', async (req: Request, res: Response) =>
 
 apiRouter.get('/broadcasts', (req: Request, res: Response) => {
   const user = resolveUser(req);
+  if (!user) return res.json({ broadcasts: [] });
   const activeBc = (db.raw.broadcasts || []).filter((b) => {
     if (!b.active) return false;
     if (b.expiresAt && new Date(b.expiresAt).getTime() < Date.now()) return false;
@@ -2170,7 +2227,8 @@ apiRouter.get('/broadcasts', (req: Request, res: Response) => {
 });
 
 apiRouter.post('/broadcasts/:id/dismiss', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { id } = req.params;
 
   await db.transaction((d) => {
@@ -2190,7 +2248,8 @@ apiRouter.post('/broadcasts/:id/dismiss', async (req: Request, res: Response) =>
 // FULLY FUNCTIONAL SUPPORT CHAT & HELPDESK
 // ----------------------------------------------------
 apiRouter.get('/support/tickets', (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const userTickets = (db.raw.supportTickets || [])
     .filter((t) => t.userId === user.id)
     .sort((a, b) => new Date(b.lastMessageAt).getTime() - new Date(a.lastMessageAt).getTime());
@@ -2199,7 +2258,8 @@ apiRouter.get('/support/tickets', (req: Request, res: Response) => {
 });
 
 apiRouter.post('/support/tickets', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { subject, category, priority, message } = req.body;
 
   if (!subject || !message) {
@@ -2256,7 +2316,8 @@ apiRouter.post('/support/tickets', async (req: Request, res: Response) => {
 });
 
 apiRouter.get('/support/tickets/:id', (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { id } = req.params;
   const ticket = (db.raw.supportTickets || []).find((t) => t.id === id && (t.userId === user.id || user.role === 'admin'));
 
@@ -2265,7 +2326,8 @@ apiRouter.get('/support/tickets/:id', (req: Request, res: Response) => {
 });
 
 apiRouter.post('/support/tickets/:id/messages', async (req: Request, res: Response) => {
-  const user = resolveUser(req);
+  const user = requireUser(req, res);
+  if (!user) return;
   const { id } = req.params;
   const { content, attachments } = req.body;
 
